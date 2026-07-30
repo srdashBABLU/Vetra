@@ -29,11 +29,12 @@ import vetra.shared.generated.resources.compose_multiplatform
 @Preview
 fun App() {
     VetraTheme {
-        Scaffold {
+        Scaffold { innerPadding ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(VetraMainColors.Mud100),
+                    .background(VetraMainColors.Mud100)
+                    .padding(innerPadding),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
