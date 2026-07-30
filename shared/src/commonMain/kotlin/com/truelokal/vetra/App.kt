@@ -17,6 +17,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.truelokal.vetra.navigation.VetraNavigation
 import com.truelokal.vetra.presentation.theme.VetraColors
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 import com.truelokal.vetra.presentation.theme.VetraTheme
@@ -30,18 +31,7 @@ import vetra.shared.generated.resources.compose_multiplatform
 fun App() {
     VetraTheme {
         Scaffold { innerPadding ->
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(VetraMainColors.Mud100)
-                    .padding(innerPadding),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = "Hello world ! "
-                )
-            }
+            VetraNavigation()
         }
     }
 }
