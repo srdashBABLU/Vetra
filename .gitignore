@@ -19,7 +19,4 @@ captures
 node_modules/
 
 # Project exclude paths
-/androidApp/
 /gradle/
-/iosApp/
-/shared/
