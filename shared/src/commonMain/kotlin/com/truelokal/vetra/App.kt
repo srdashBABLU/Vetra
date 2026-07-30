@@ -26,7 +26,6 @@ fun App() {
     MaterialTheme {
         Scaffold { innerPadding ->
             HomeScreen(innerPadding)
-
         }
     }
 }
