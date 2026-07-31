@@ -3,6 +3,7 @@ package com.truelokal.vetra.presentation.screens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -85,20 +86,19 @@ fun SplashScreen(
         scale.animateTo(
             targetValue = 1f,
             animationSpec = tween(
-                durationMillis = 900,
-                easing = FastOutSlowInEasing
+                durationMillis = 600,
+                easing = LinearEasing
             )
         )
 
         TranslationY.animateTo(
             targetValue = 0f,
             animationSpec = tween(
-                durationMillis = 900,
+                durationMillis = 600,
                 easing = FastOutSlowInEasing
             )
         )
 
-        delay(250)
 
         "VETRA".forEach {
 
