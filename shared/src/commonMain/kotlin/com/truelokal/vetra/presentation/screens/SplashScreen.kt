@@ -86,7 +86,7 @@ fun SplashScreen(
         scale.animateTo(
             targetValue = 1f,
             animationSpec = tween(
-                durationMillis = 600,
+                durationMillis = 300,
                 easing = LinearEasing
             )
         )
@@ -94,7 +94,7 @@ fun SplashScreen(
         TranslationY.animateTo(
             targetValue = 0f,
             animationSpec = tween(
-                durationMillis = 600,
+                durationMillis = 300,
                 easing = FastOutSlowInEasing
             )
         )
@@ -106,7 +106,7 @@ fun SplashScreen(
 
             HapticManager.vibrate(context)
 
-            delay(100.milliseconds)
+            delay(50.milliseconds)
         }
 
         delay(1200.milliseconds)
