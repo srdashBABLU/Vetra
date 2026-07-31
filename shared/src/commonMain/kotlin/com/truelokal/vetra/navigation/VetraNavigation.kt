@@ -22,7 +22,6 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.presentation.screens.SplashScreen
-import com.truelokal.vetra.presentation.theme.VetraMainColors
 
 @Composable
 @Preview(showBackground = true)
@@ -97,7 +96,6 @@ fun VetraNavigation(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(VetraMainColors.Mud100)
                     .padding(innerPaddingValues),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
