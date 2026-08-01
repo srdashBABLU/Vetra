@@ -13,6 +13,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.truelokal.vetra.presentation.components.badge.VerifiedBadge
+import com.truelokal.vetra.presentation.components.badge.VerifiedBadgeWithText
 import com.truelokal.vetra.presentation.components.buttons.BackButton
 import com.truelokal.vetra.presentation.components.buttons.ContinueButton
 import com.truelokal.vetra.presentation.components.buttons.CustomTextButton
@@ -43,6 +45,13 @@ fun ComponentTestingScreen(
         }
         item {
             CustomTextButton()
+        }
+
+        item {
+            VerifiedBadge(verified = false)
+        }
+        item {
+            VerifiedBadgeWithText( verified = true)
         }
     }
 }

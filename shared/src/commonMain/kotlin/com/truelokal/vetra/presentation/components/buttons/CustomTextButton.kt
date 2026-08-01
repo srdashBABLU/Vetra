@@ -46,7 +46,7 @@ fun CustomTextButton(
             color = if(isSystemInDarkTheme()){
                 VetraMainColors.blue400
             } else {
-                VetraMainColors.blue700
+                VetraMainColors.blue600
             },
             fontFamily = fontFamily,
             fontWeight = fontWeight,
