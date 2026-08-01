@@ -15,6 +15,8 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.presentation.components.buttons.BackButton
 import com.truelokal.vetra.presentation.components.buttons.ContinueButton
+import com.truelokal.vetra.presentation.components.buttons.CustomTextButton
+import com.truelokal.vetra.presentation.components.buttons.DeleteButton
 
 @Composable
 @Preview(showBackground = true)
@@ -28,13 +30,19 @@ fun ComponentTestingScreen(
             .padding(innerPaddingValues)
             .padding(start = 16.dp ,end = 16.dp),
         horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         item {
             ContinueButton()
         }
         item {
             BackButton()
+        }
+        item {
+            DeleteButton()
+        }
+        item {
+            CustomTextButton()
         }
     }
 }
