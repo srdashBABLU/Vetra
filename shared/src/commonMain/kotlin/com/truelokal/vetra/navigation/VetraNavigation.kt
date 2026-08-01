@@ -21,6 +21,7 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.truelokal.vetra.presentation.components.ComponentTestingScreen
 import com.truelokal.vetra.presentation.screens.SplashScreen
 
 @Composable
@@ -93,17 +94,20 @@ fun VetraNavigation(
             SplashScreen(navController, innerPaddingValues)
         }
         composable("home") {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPaddingValues),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.Center
-            ) {
-                Text(
-                    text = "Welcome to the home screen !"
-                )
-            }
+//            Column(
+//                modifier = Modifier
+//                    .fillMaxSize()
+//                    .padding(innerPaddingValues),
+//                horizontalAlignment = Alignment.CenterHorizontally,
+//                verticalArrangement = Arrangement.Center
+//            ) {
+//                Text(
+//                    text = "Welcome to the home screen !"
+//                )
+//            }
+
+
+            ComponentTestingScreen()
         }
     }
 }
