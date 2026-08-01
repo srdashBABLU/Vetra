@@ -31,7 +31,7 @@ import vetra.shared.generated.resources.compose_multiplatform
 fun App() {
     VetraTheme {
         Scaffold { innerPadding ->
-            VetraNavigation()
+            VetraNavigation(innerPadding)
         }
     }
 }

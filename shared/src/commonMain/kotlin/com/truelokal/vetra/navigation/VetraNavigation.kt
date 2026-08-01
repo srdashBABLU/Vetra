@@ -107,7 +107,7 @@ fun VetraNavigation(
 //            }
 
 
-            ComponentTestingScreen()
+            ComponentTestingScreen(innerPaddingValues = innerPaddingValues, navController = navController)
         }
     }
 }

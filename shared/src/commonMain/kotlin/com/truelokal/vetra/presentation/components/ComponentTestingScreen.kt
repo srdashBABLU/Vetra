@@ -13,6 +13,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.truelokal.vetra.presentation.components.buttons.BackButton
 import com.truelokal.vetra.presentation.components.buttons.ContinueButton
 
 @Composable
@@ -27,10 +28,13 @@ fun ComponentTestingScreen(
             .padding(innerPaddingValues)
             .padding(start = 16.dp ,end = 16.dp),
         horizontalAlignment = Alignment.Start,
-        verticalArrangement = Arrangement.Center
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
             ContinueButton()
+        }
+        item {
+            BackButton()
         }
     }
 }

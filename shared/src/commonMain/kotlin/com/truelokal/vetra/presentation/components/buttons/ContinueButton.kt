@@ -30,7 +30,7 @@ fun ContinueButton(
     fontSize : TextUnit = 16.sp,
     lineHeight : TextUnit = 16.sp,
     text : String = "Continue",
-    shape: RoundedCornerShape = RoundedCornerShape(2.dp)
+    shape: RoundedCornerShape = RoundedCornerShape(6.dp)
 ){
     Button(
         modifier = Modifier.padding(horizontal = horizontalPaddingValues, vertical =  verticalPaddingValues),
