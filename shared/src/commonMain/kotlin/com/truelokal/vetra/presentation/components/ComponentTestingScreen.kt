@@ -1,7 +1,6 @@
 package com.truelokal.vetra.presentation.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +25,6 @@ import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircleType
 import com.truelokal.vetra.presentation.components.chips.ReputationChip
 import com.truelokal.vetra.presentation.components.pills.StatusPill
 import com.truelokal.vetra.presentation.components.pills.UserStatus
-import kotlinx.serialization.builtins.ArraySerializer
 
 @Composable
 @Preview(showBackground = true)
