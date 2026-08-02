@@ -3,7 +3,9 @@ package com.truelokal.vetra.presentation.components
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
@@ -19,6 +21,12 @@ import com.truelokal.vetra.presentation.components.buttons.BackButton
 import com.truelokal.vetra.presentation.components.buttons.ContinueButton
 import com.truelokal.vetra.presentation.components.buttons.CustomTextButton
 import com.truelokal.vetra.presentation.components.buttons.DeleteButton
+import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircle
+import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircleType
+import com.truelokal.vetra.presentation.components.chips.ReputationChip
+import com.truelokal.vetra.presentation.components.pills.StatusPill
+import com.truelokal.vetra.presentation.components.pills.UserStatus
+import kotlinx.serialization.builtins.ArraySerializer
 
 @Composable
 @Preview(showBackground = true)
@@ -53,5 +61,122 @@ fun ComponentTestingScreen(
         item {
             VerifiedBadgeWithText( verified = true)
         }
+
+        item {
+            ReputationChip(data = "68")
+        }
+        item {
+            ReputationChip(
+                data = "92 - Top 5%"
+            )
+        }
+
+        item {
+            StatusPill(status = UserStatus.ACTIVE)
+        }
+        item {
+            StatusPill(status = UserStatus.SUSPENDED)
+        }
+        item {
+            StatusPill(status = UserStatus.IN_REVIEW)
+        }
+        item {
+            StatusPill(status = UserStatus.NOT_STARTED)
+        }
+        item {
+            StatusPill(status = UserStatus.DELETED)
+        }
+        item {
+            StatusPill(status = UserStatus.DISABLED)
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AvatarCircle(
+                    imageUrl = "https://example.com",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Small
+                )
+                AvatarCircle(
+                    imageUrl = "https://example.com",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Medium
+                )
+                AvatarCircle(
+                    imageUrl = "https://example.com",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Large
+                )
+                AvatarCircle(
+                    imageUrl = "https://example.com",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.ExtraLarge
+                )
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AvatarCircle(
+                    imageUrl = "",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Small
+                )
+                AvatarCircle(
+                    imageUrl = "",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Medium
+                )
+                AvatarCircle(
+                    imageUrl = "",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Large
+                )
+                AvatarCircle(
+                    imageUrl = "",
+                    name = "Abhijeet Ojha Mohapatra",
+                    type = AvatarCircleType.ExtraLarge
+                )
+            }
+        }
+
+        item {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                AvatarCircle(
+                    imageUrl = "https://plus.unsplash.com/premium_photo-1683121366070-5ceb7e007a97?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Small
+                )
+                AvatarCircle(
+                    imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjBrbaAtYuv0DfxB2yBXxQeYJXHqno3Z0fpFdOb-vfLVAFe-YQ0z1RbF0&s=11",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Medium
+                )
+                AvatarCircle(
+                    imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjBrbaAtYuv0DfxB2yBXxQeYJXHqno3Z0fpFdOb-vfLVAFe-YQ0z1RbF0&s=10",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.Large
+                )
+                AvatarCircle(
+                    imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjBrbaAtYuv0DfxB2yBXxQeYJXHqno3Z0fpFdOb-vfLVAFe-YQ0z1RbF0&s=10",
+                    name = "Deepak Samal",
+                    type = AvatarCircleType.ExtraLarge
+                )
+            }
+        }
+
+
     }
 }
