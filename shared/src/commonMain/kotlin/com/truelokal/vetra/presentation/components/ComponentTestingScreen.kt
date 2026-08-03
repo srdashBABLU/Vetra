@@ -8,23 +8,39 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import coil3.PlatformContext
+import com.truelokal.vetra.data.manager.rememberPlatformContext
 import com.truelokal.vetra.presentation.components.badge.VerifiedBadge
 import com.truelokal.vetra.presentation.components.badge.VerifiedBadgeWithText
 import com.truelokal.vetra.presentation.components.buttons.BackButton
 import com.truelokal.vetra.presentation.components.buttons.ContinueButton
 import com.truelokal.vetra.presentation.components.buttons.CustomTextButton
 import com.truelokal.vetra.presentation.components.buttons.DeleteButton
+import com.truelokal.vetra.presentation.components.buttons.FollowButton
+import com.truelokal.vetra.presentation.components.buttons.FollowStatus
+import com.truelokal.vetra.presentation.components.buttons.PassButton
 import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircle
 import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircleType
 import com.truelokal.vetra.presentation.components.chips.ReputationChip
+import com.truelokal.vetra.presentation.components.dialogues.unfollow.UnfollowDialoguePreview
+import com.truelokal.vetra.presentation.components.messages.ChatPreview
 import com.truelokal.vetra.presentation.components.pills.StatusPill
 import com.truelokal.vetra.presentation.components.pills.UserStatus
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 @Composable
 @Preview(showBackground = true)
@@ -176,5 +192,37 @@ fun ComponentTestingScreen(
         }
 
 
+        item {
+            var status: FollowStatus by remember { mutableStateOf(FollowStatus.Follow) }
+            val scope = rememberCoroutineScope()
+            FollowButton(
+                status = status,
+                onClick = {
+                    status = FollowStatus.Requested
+                    scope.launch {
+                        delay(3000.milliseconds)
+                        status = FollowStatus.Following
+                    }
+                }
+            )
+        }
+        item {
+            FollowButton(status = FollowStatus.Following)
+        }
+        item {
+            FollowButton(status = FollowStatus.Requested)
+        }
+
+        item {
+            UnfollowDialoguePreview()
+        }
+
+        item {
+            PassButton()
+        }
+
+        item {
+            ChatPreview()
+        }
     }
 }
