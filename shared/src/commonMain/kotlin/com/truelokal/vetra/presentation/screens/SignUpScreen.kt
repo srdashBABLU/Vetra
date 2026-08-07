@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Checkbox
@@ -23,7 +22,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -42,7 +40,6 @@ import com.truelokal.vetra.data.manager.getPlatform
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
 import com.truelokal.vetra.navigation.route
-import com.truelokal.vetra.presentation.theme.VetraColors
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 import org.jetbrains.compose.resources.painterResource
 import vetra.shared.generated.resources.Res

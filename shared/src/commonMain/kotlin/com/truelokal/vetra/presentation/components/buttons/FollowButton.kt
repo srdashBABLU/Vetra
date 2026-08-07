@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
-import com.truelokal.vetra.presentation.theme.VetraMainColors
 
 @Composable
 @Preview(showBackground = true)
