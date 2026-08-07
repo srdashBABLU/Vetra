@@ -29,53 +29,53 @@ import com.truelokal.vetra.presentation.theme.VetraTheme
 fun App() {
     VetraTheme {
         Scaffold(
-            bottomBar = {
-                BottomAppBar(
-                    modifier = Modifier.height(70.dp)
-                ){
-                    Row(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Column {
-                            Icon(
-                                imageVector = Icons.Outlined.Home,
-                                contentDescription = "Home",
-                                modifier = Modifier
-                            )
-                        }
-                        Column {
-                            Icon(
-                                imageVector = Icons.Outlined.Group,
-                                contentDescription = "Community",
-                                modifier = Modifier
-                            )
-                        }
-                        Column {
-                            Icon(
-                                imageVector = Icons.Outlined.Favorite,
-                                contentDescription = "Favourites",
-                                modifier = Modifier
-                            )
-                        }
-                        Column {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.Message,
-                                contentDescription = "Message",
-                                modifier = Modifier
-                            )
-                        }
-                        Column {
-                            Icon(
-                                imageVector = Icons.Outlined.AccountCircle,
-                                contentDescription = "Account",
-                                modifier = Modifier
-                            )
-                        }
-                    }
-                }
-            }
+//            bottomBar = {
+//                BottomAppBar(
+//                    modifier = Modifier.height(70.dp)
+//                ){
+//                    Row(
+//                        modifier = Modifier.fillMaxSize(),
+//                        horizontalArrangement = Arrangement.SpaceEvenly,
+//                        verticalAlignment = Alignment.CenterVertically
+//                    ) {
+//                        Column {
+//                            Icon(
+//                                imageVector = Icons.Outlined.Home,
+//                                contentDescription = "Home",
+//                                modifier = Modifier
+//                            )
+//                        }
+//                        Column {
+//                            Icon(
+//                                imageVector = Icons.Outlined.Group,
+//                                contentDescription = "Community",
+//                                modifier = Modifier
+//                            )
+//                        }
+//                        Column {
+//                            Icon(
+//                                imageVector = Icons.Outlined.Favorite,
+//                                contentDescription = "Favourites",
+//                                modifier = Modifier
+//                            )
+//                        }
+//                        Column {
+//                            Icon(
+//                                imageVector = Icons.AutoMirrored.Outlined.Message,
+//                                contentDescription = "Message",
+//                                modifier = Modifier
+//                            )
+//                        }
+//                        Column {
+//                            Icon(
+//                                imageVector = Icons.Outlined.AccountCircle,
+//                                contentDescription = "Account",
+//                                modifier = Modifier
+//                            )
+//                        }
+//                    }
+//                }
+//            }
         ) { innerPadding ->
             VetraNavigation(innerPadding)
         }
