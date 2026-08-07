@@ -40,6 +40,8 @@ import com.truelokal.vetra.data.manager.HapticManager
 import com.truelokal.vetra.data.manager.manrope_fontFamily
 import com.truelokal.vetra.data.manager.rememberPlatformContext
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
+import com.truelokal.vetra.navigation.navGraph
+import com.truelokal.vetra.navigation.route
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -115,8 +117,8 @@ fun SplashScreen(
 
         delay(450.milliseconds)
 
-        navController.navigate("home") {
-            popUpTo("splash") {
+        navController.navigate(navGraph.Onboarding.route) {
+            popUpTo(navGraph.Splash.route) {
                 inclusive = true
             }
         }
