@@ -13,6 +13,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.presentation.components.ComponentTestingScreen
+import com.truelokal.vetra.presentation.screens.OnboardingScreen
+import com.truelokal.vetra.presentation.screens.SignupScreen
 import com.truelokal.vetra.presentation.screens.SplashScreen
 
 @Composable
@@ -23,7 +25,7 @@ fun VetraNavigation(
     val navController = rememberNavController()
     NavHost(
         navController = navController,
-        startDestination = "splash",
+        startDestination = navGraph.Splash.route,
         enterTransition = {
             slideIntoContainer(
                 towards = AnimatedContentTransitionScope.SlideDirection.Left,
@@ -81,10 +83,10 @@ fun VetraNavigation(
             )
         }
     ){
-        composable("splash") {
+        composable(navGraph.Splash.route) {
             SplashScreen(navController, innerPaddingValues)
         }
-        composable("home") {
+        composable(navGraph.Onboarding.route) {
 //            Column(
 //                modifier = Modifier
 //                    .fillMaxSize()
@@ -97,8 +99,21 @@ fun VetraNavigation(
 //                )
 //            }
 
+            OnboardingScreen(innerPaddingValues, navController)
 
+//
+        }
+
+        composable(navGraph.ComponentTesting.route) {
             ComponentTestingScreen(innerPaddingValues = innerPaddingValues, navController = navController)
+        }
+        composable(navGraph.Signup.route) {
+            SignupScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.Login.route) {
+
         }
     }
 }
+
