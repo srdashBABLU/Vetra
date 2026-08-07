@@ -40,6 +40,8 @@ import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.manager.Platform
 import com.truelokal.vetra.data.manager.getPlatform
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
+import com.truelokal.vetra.navigation.navGraph
+import com.truelokal.vetra.navigation.route
 import com.truelokal.vetra.presentation.theme.VetraColors
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 import org.jetbrains.compose.resources.painterResource
@@ -60,26 +62,27 @@ fun SignupScreen(
     var CheckedBox by remember { mutableStateOf(false) }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(12.dp),
+        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
-        Text(
-            text = "Create your account",
-            fontSize = 32.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = urbanist_fontFamily()
-        )
-        Text(
-            text = "Find someone who is genuinely right for you.",
-            fontSize = 18.sp,
-            fontWeight = FontWeight.SemiBold,
-            fontFamily = urbanist_fontFamily(),
-            lineHeight = 18.sp,
-            maxLines = 2,
-            modifier = Modifier.padding(start = 2.dp, end = 20.dp)
-        )
-//        Spacer(Modifier.height(14.dp))
+        Column {
+            Text(
+                text = "Create your account",
+                fontSize = 32.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = urbanist_fontFamily()
+            )
+            Text(
+                text = "Find someone who is genuinely right for you.",
+                fontSize = 18.sp,
+                fontWeight = FontWeight.SemiBold,
+                fontFamily = urbanist_fontFamily(),
+                lineHeight = 18.sp,
+                maxLines = 2,
+                modifier = Modifier.padding(start = 2.dp, end = 20.dp)
+            )
+        }
         Column {
             Text(
                 text = "Full name",
@@ -106,7 +109,6 @@ fun SignupScreen(
                 modifier = Modifier.fillMaxWidth()
             )
         }
-//        Spacer(Modifier.height(14.dp))
         Column {
             Text(
                 text = "Email",
@@ -211,7 +213,13 @@ fun SignupScreen(
         }
         Button(
             enabled = CheckedBox,
-            onClick = {},
+            onClick = {
+                navController.navigate(navGraph.WhomToSetupQuestion.route){
+                    popUpTo(navGraph.Signup.route) {
+                        inclusive = true
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
         ){
@@ -351,7 +359,13 @@ fun SignupScreen(
                 maxLines = 1,
                 softWrap = true,
                 modifier = Modifier.clickable(
-                    onClick = {}
+                    onClick = {
+                        navController.navigate(navGraph.Login.route){
+                            popUpTo(navGraph.Signup.route) {
+                                inclusive = true
+                            }
+                        }
+                    }
                 )
             )
         }
