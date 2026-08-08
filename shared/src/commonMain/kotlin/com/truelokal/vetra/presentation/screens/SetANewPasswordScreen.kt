@@ -31,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.LineHeightStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -42,7 +41,6 @@ import com.truelokal.vetra.data.BULLET_POINT
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
 import com.truelokal.vetra.presentation.theme.VetraMainColors
-import kotlin.math.max
 
 @Composable
 @Preview(showBackground = true)
