@@ -129,7 +129,9 @@ fun ForgotPasswordScreen(
             }
             Spacer(Modifier.height(6.dp))
             Button(
-                onClick = {},
+                onClick = {
+                    navController.navigate(navGraph.OtpScreen.route)
+                },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
             ){
