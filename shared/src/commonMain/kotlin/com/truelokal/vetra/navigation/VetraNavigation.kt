@@ -15,9 +15,11 @@ import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.presentation.components.ComponentTestingScreen
 import com.truelokal.vetra.presentation.screens.ForgotPasswordScreen
 import com.truelokal.vetra.presentation.screens.OnboardingScreen
+import com.truelokal.vetra.presentation.screens.SetANewPasswordScreen
 import com.truelokal.vetra.presentation.screens.SignInScreen
 import com.truelokal.vetra.presentation.screens.SignupScreen
 import com.truelokal.vetra.presentation.screens.SplashScreen
+import com.truelokal.vetra.presentation.screens.VerifyYourScreen
 import com.truelokal.vetra.presentation.screens.WhoIsSettingThisUpScreen
 
 @Composable
@@ -124,6 +126,14 @@ fun VetraNavigation(
 
         composable(navGraph.WhomToSetupQuestion.route) {
             WhoIsSettingThisUpScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.OtpScreen.route) {
+            VerifyYourScreen(innerPaddingValues = innerPaddingValues, navController =  navController)
+        }
+
+        composable(navGraph.SetNewPassword.route) {
+            SetANewPasswordScreen(innerPaddingValues, navController)
         }
     }
 }

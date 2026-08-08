@@ -14,7 +14,7 @@ enum class navGraph {
     SetNewPassword,
     TermsAndConditions,
     PrivacyPolicy,
-
+    OtpScreen,
 }
 
 val navGraph.route: String
