@@ -39,6 +39,8 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.BULLET_POINT
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
+import com.truelokal.vetra.navigation.navGraph
+import com.truelokal.vetra.navigation.route
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 
@@ -188,7 +190,13 @@ fun SetANewPasswordScreen(
         }
         Spacer(Modifier.height(6.dp))
         Button(
-            onClick = {},
+            onClick = {
+                navController.navigate(navGraph.SetNewPasswordSuccess.route){
+                    popUpTo(navGraph.SetNewPassword.route) {
+                        inclusive = true
+                    }
+                }
+            },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
         ){
