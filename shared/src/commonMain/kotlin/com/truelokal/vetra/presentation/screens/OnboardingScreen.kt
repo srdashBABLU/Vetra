@@ -1,5 +1,7 @@
 package com.truelokal.vetra.presentation.screens
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -84,7 +86,11 @@ fun OnboardingScreen(
                 onClick = {
                     scope.launch {
                         pagerState.animateScrollToPage(
-                            pagerState.pageCount - 1
+                            pagerState.pageCount - 1,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioNoBouncy,
+                                stiffness = Spring.StiffnessMediumLow
+                            )
                         )
                     }
                 }
@@ -342,7 +348,11 @@ fun OnboardingScreen(
                             onClick = {
                                 scope.launch {
                                     pagerState.animateScrollToPage(
-                                        pagerState.currentPage - 1
+                                        pagerState.currentPage - 1,
+                                        animationSpec = spring(
+                                            dampingRatio = Spring.DampingRatioNoBouncy,
+                                            stiffness = Spring.StiffnessMediumLow
+                                        )
                                     )
                                 }
                             }
@@ -365,7 +375,11 @@ fun OnboardingScreen(
                     onClick = {
                         scope.launch {
                             pagerState.animateScrollToPage(
-                                pagerState.currentPage + 1
+                                pagerState.currentPage + 1,
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioNoBouncy,
+                                    stiffness = Spring.StiffnessMediumLow
+                                )
                             )
                         }
                     }
