@@ -106,7 +106,7 @@ kotlin {
             implementation("io.github.kdroidfilter:composemediaplayer-audio:0.11.3")
 
             // Compose Nav Graph
-            implementation("com.github.skydoves:compose-nav-graph-annotations:0.2.1")
+//            implementation("com.github.skydoves:compose-nav-graph-annotations:0.2.1")
 
             // KScan
             implementation("io.github.ismai117:KScan:0.9.2")
