@@ -15,12 +15,16 @@ import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.presentation.components.ComponentTestingScreen
 import com.truelokal.vetra.presentation.screens.ForgotPasswordScreen
 import com.truelokal.vetra.presentation.screens.OnboardingScreen
+import com.truelokal.vetra.presentation.screens.PasswordResetSuccess
 import com.truelokal.vetra.presentation.screens.SetANewPasswordScreen
 import com.truelokal.vetra.presentation.screens.SignInScreen
 import com.truelokal.vetra.presentation.screens.SignupScreen
 import com.truelokal.vetra.presentation.screens.SplashScreen
 import com.truelokal.vetra.presentation.screens.VerifyYourScreen
 import com.truelokal.vetra.presentation.screens.WhoIsSettingThisUpScreen
+import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
+import com.truelokal.vetra.presentation.screens.setup.SetupScreen
+import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
 
 @Composable
 @Preview(showBackground = true)
@@ -116,6 +120,24 @@ fun VetraNavigation(
             SignupScreen(innerPaddingValues, navController)
         }
 
+        // Setup screens
+        composable(navGraph.SetUpIntroScreen.route) {
+            SetupIntroScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.SetUpScreen.route) {
+            SetupScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.WhomToSetupQuestion.route) {
+            WhoIsSettingThisUpScreen(innerPaddingValues, navController)
+        }
+
+        // Verification Screens
+        composable(navGraph.VerificationIntroScreen.route) {
+            VerificationIntroScreen(innerPaddingValues, navController)
+        }
+
         composable(navGraph.Login.route) {
             SignInScreen(innerPaddingValues, navController)
         }
@@ -124,16 +146,16 @@ fun VetraNavigation(
             ForgotPasswordScreen(innerPaddingValues, navController)
         }
 
-        composable(navGraph.WhomToSetupQuestion.route) {
-            WhoIsSettingThisUpScreen(innerPaddingValues, navController)
-        }
-
         composable(navGraph.OtpScreen.route) {
             VerifyYourScreen(innerPaddingValues = innerPaddingValues, navController =  navController)
         }
 
         composable(navGraph.SetNewPassword.route) {
             SetANewPasswordScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.SetNewPasswordSuccess.route) {
+            PasswordResetSuccess(innerPaddingValues, navController)
         }
     }
 }
