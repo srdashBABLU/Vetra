@@ -15,11 +15,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BusinessCenter
-import androidx.compose.material.icons.outlined.Camera
 import androidx.compose.material.icons.outlined.CameraFront
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Groups
-import androidx.compose.material.icons.outlined.LeaveBagsAtHome
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.SupervisedUserCircle
 import androidx.compose.material3.Button
