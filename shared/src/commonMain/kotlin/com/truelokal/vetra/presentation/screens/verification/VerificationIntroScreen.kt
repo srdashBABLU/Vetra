@@ -51,7 +51,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun VerificationIntroScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -118,7 +118,7 @@ fun VerificationIntroScreen(
         Spacer(Modifier.width(1.dp).weight(0.75f))
         Button(
             onClick = {
-                navController.navigate(navGraph.VerificationScreen.route){
+                navController.navigate(navGraph.VerificationScreen.route) {
                     popUpTo(navGraph.VerificationIntroScreen.route) {
                         inclusive = true
                     }
@@ -126,7 +126,7 @@ fun VerificationIntroScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Start verification",
                 fontFamily = urbanist_fontFamily(),
@@ -156,9 +156,9 @@ fun VerificationIntroScreen(
 @Composable
 @Preview(showBackground = true)
 private fun VerificationFeatureCard(
-    text : String = "",
-    icon : ImageVector = Icons.Outlined.Groups
-){
+    text: String = "",
+    icon: ImageVector = Icons.Outlined.Groups
+) {
     Card(
         modifier = Modifier.fillMaxWidth().height(24.dp),
         colors = CardDefaults.cardColors(
@@ -175,7 +175,7 @@ private fun VerificationFeatureCard(
                 imageVector = icon,
                 contentDescription = null,
                 modifier = Modifier.scale(0.9f),
-                tint =if(isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
+                tint = if (isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
             )
             Spacer(Modifier.width(8.dp))
             Text(

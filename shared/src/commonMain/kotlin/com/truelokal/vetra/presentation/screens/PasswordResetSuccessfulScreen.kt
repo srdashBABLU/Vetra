@@ -42,7 +42,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun PasswordResetSuccess(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -50,7 +50,7 @@ fun PasswordResetSuccess(
     ) {
         Card(
             modifier = Modifier.size(100.dp),
-            colors = CardDefaults.cardColors(if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
+            colors = CardDefaults.cardColors(if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
             shape = CircleShape
         ) {
             Row(
@@ -89,7 +89,7 @@ fun PasswordResetSuccess(
         Spacer(Modifier.height(20.dp))
         Button(
             onClick = {
-                navController.navigate(navGraph.Login.route){
+                navController.navigate(navGraph.Login.route) {
                     popUpTo(navGraph.SetNewPasswordSuccess.route) {
                         inclusive = true
                     }
@@ -97,7 +97,7 @@ fun PasswordResetSuccess(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Done",
                 fontFamily = urbanist_fontFamily(),

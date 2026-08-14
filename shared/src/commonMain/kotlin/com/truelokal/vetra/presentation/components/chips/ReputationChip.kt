@@ -35,16 +35,16 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 @Preview(showBackground = true)
 fun ReputationChip(
     data: String = "68",
-    onClick : () -> Unit = {},
+    onClick: () -> Unit = {},
     horizontalPaddingValues: Dp = 2.dp,
     verticalPaddingValues: Dp = 6.dp,
-    width : Dp = if(data.length > 2){
-        60.dp + data.length*5.dp + verticalPaddingValues
+    width: Dp = if (data.length > 2) {
+        60.dp + data.length * 5.dp + verticalPaddingValues
     } else {
         60.dp
     },
-    color : Color = if (isSystemInDarkTheme()) VetraMainColors.Green300 else VetraMainColors.Green700
-){
+    color: Color = if (isSystemInDarkTheme()) VetraMainColors.Green300 else VetraMainColors.Green700
+) {
     Card(
         modifier = Modifier
             .height(30.dp)

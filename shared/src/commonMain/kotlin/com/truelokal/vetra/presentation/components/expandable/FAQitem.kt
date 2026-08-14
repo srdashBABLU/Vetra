@@ -91,7 +91,7 @@ fun FAQItem(
 
 @Composable
 @Preview(showBackground = true)
-fun FaqPrev(){
+fun FaqPrev() {
     var expanded by remember { mutableStateOf(false) }
 
     FAQItem(

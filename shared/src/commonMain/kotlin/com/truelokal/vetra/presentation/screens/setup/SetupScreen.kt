@@ -61,7 +61,7 @@ import kotlinx.coroutines.launch
 fun SetupScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     val pagerState = rememberPagerState(
         initialPage = 0,
         pageCount = { 4 }
@@ -69,7 +69,8 @@ fun SetupScreen(
     val scope = rememberCoroutineScope()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(start = 12.dp, end = 12.dp),
+        modifier = Modifier.fillMaxSize().padding(innerPaddingValues)
+            .padding(start = 12.dp, end = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
@@ -103,7 +104,7 @@ fun SetupScreen(
             state = pagerState,
             modifier = Modifier.fillMaxWidth()
         ) { page ->
-            when(page){
+            when (page) {
                 0 -> Form1()
                 1 -> Form2()
                 2 -> Form3()
@@ -111,7 +112,7 @@ fun SetupScreen(
             }
         }
 
-        if (pagerState.currentPage < pagerState.pageCount - 1){
+        if (pagerState.currentPage < pagerState.pageCount - 1) {
             Button(
                 onClick = {
                     scope.launch {
@@ -126,7 +127,7 @@ fun SetupScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Next",
                     fontFamily = urbanist_fontFamily(),
@@ -139,7 +140,7 @@ fun SetupScreen(
         } else {
             Button(
                 onClick = {
-                    navController.navigate(navGraph.VerificationIntroScreen.route){
+                    navController.navigate(navGraph.VerificationIntroScreen.route) {
                         popUpTo(navGraph.SetUpScreen.route) {
                             inclusive = true
                         }
@@ -147,7 +148,7 @@ fun SetupScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Finish",
                     fontFamily = urbanist_fontFamily(),
@@ -160,19 +161,20 @@ fun SetupScreen(
         }
     }
 }
+
 @Composable
 @Preview(showBackground = true)
-private fun Form1(){
+private fun Form1() {
     var fullName by remember { mutableStateOf("") }
     var dob by remember { mutableStateOf("") }
     var gender by remember { mutableStateOf("") }
     var currentCity by remember { mutableStateOf("") }
     var state by remember { mutableStateOf("") }
-    
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -219,7 +221,7 @@ private fun Form1(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -246,7 +248,7 @@ private fun Form1(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -273,7 +275,7 @@ private fun Form1(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -300,7 +302,7 @@ private fun Form1(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -327,7 +329,7 @@ private fun Form1(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -340,7 +342,7 @@ private fun Form1(){
 
 @Composable
 @Preview(showBackground = true)
-private fun Form2(){
+private fun Form2() {
     var religion by remember { mutableStateOf("") }
     var motherTongue by remember { mutableStateOf("") }
     var community by remember { mutableStateOf("") }
@@ -348,7 +350,7 @@ private fun Form2(){
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -461,7 +463,7 @@ private fun Form2(){
 
 @Composable
 @Preview(showBackground = true)
-private fun Form3(){
+private fun Form3() {
     var maritalStatus by remember { mutableStateOf("") }
     var highestEducation by remember { mutableStateOf("") }
     var profession by remember { mutableStateOf("") }
@@ -469,7 +471,7 @@ private fun Form3(){
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -582,11 +584,11 @@ private fun Form3(){
 
 @Composable
 @Preview(showBackground = true)
-private fun Form4(){
+private fun Form4() {
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -627,7 +629,7 @@ private fun Form4(){
                     .clickable(onClick = {}),
                 shape = CircleShape,
                 colors = CardDefaults.cardColors(
-                    if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
+                    if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
                 )
             ) {
                 Row(
@@ -665,7 +667,7 @@ private fun Form4(){
                 .padding(start = 8.dp, end = 8.dp)
                 .clip(RoundedCornerShape(12.dp)),
             colors = CardDefaults.cardColors(
-                if(isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
+                if (isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
             ),
             shape = RoundedCornerShape(12.dp)
         ) {

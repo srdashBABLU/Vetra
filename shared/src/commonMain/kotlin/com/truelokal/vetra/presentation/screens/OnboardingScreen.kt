@@ -70,7 +70,7 @@ import kotlin.math.absoluteValue
 fun OnboardingScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     val pagerState = rememberPagerState(
         initialPage = 0,
         pageCount = { 3 }
@@ -78,7 +78,8 @@ fun OnboardingScreen(
     val scope = rememberCoroutineScope()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(start = 12.dp, end = 12.dp),
+        modifier = Modifier.fillMaxSize().padding(innerPaddingValues)
+            .padding(start = 12.dp, end = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
@@ -103,7 +104,7 @@ fun OnboardingScreen(
             ) {
                 Text(
                     text = "Skip",
-                    color = if(pagerState.currentPage != pagerState.pageCount - 1) MaterialTheme.colorScheme.onBackground else Color.Transparent
+                    color = if (pagerState.currentPage != pagerState.pageCount - 1) MaterialTheme.colorScheme.onBackground else Color.Transparent
                 )
             }
         }
@@ -111,10 +112,11 @@ fun OnboardingScreen(
             state = pagerState,
             modifier = Modifier.fillMaxWidth()
         ) { page ->
-            when(page){
+            when (page) {
                 0 -> {
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp).weight(1f),
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp)
+                            .weight(1f),
                         horizontalAlignment = Alignment.Start,
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -131,7 +133,7 @@ fun OnboardingScreen(
 
                         Card(
                             modifier = Modifier.fillMaxWidth()
-                                .aspectRatio(1/1f)
+                                .aspectRatio(1 / 1f)
                                 .graphicsLayer {
                                     scaleX = scale
                                     scaleY = scale
@@ -143,14 +145,14 @@ fun OnboardingScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Image(
-                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image1Dark else Res.drawable.image1Light),
+                                    painter = painterResource(if (isSystemInDarkTheme()) Res.drawable.image1Dark else Res.drawable.image1Light),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
                         Column(
-                            modifier = Modifier.fillMaxWidth().aspectRatio(2/1f)
+                            modifier = Modifier.fillMaxWidth().aspectRatio(2 / 1f)
                         ) {
                             Spacer(Modifier.height(18.dp))
                             Text(
@@ -178,9 +180,11 @@ fun OnboardingScreen(
                         }
                     }
                 }
+
                 1 -> {
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp).weight(1f),
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp)
+                            .weight(1f),
                         horizontalAlignment = Alignment.Start,
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -197,7 +201,7 @@ fun OnboardingScreen(
 
                         Card(
                             modifier = Modifier.fillMaxWidth()
-                                .aspectRatio(1/1f)
+                                .aspectRatio(1 / 1f)
                                 .graphicsLayer {
                                     scaleX = scale
                                     scaleY = scale
@@ -209,14 +213,14 @@ fun OnboardingScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Image(
-                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image2Dark else Res.drawable.image2Light),
+                                    painter = painterResource(if (isSystemInDarkTheme()) Res.drawable.image2Dark else Res.drawable.image2Light),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
                         Column(
-                            modifier = Modifier.fillMaxWidth().aspectRatio(2/1f)
+                            modifier = Modifier.fillMaxWidth().aspectRatio(2 / 1f)
                         ) {
                             Spacer(Modifier.height(18.dp))
                             Text(
@@ -244,9 +248,11 @@ fun OnboardingScreen(
                         }
                     }
                 }
+
                 2 -> {
                     Column(
-                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp).weight(1f),
+                        modifier = Modifier.fillMaxWidth().padding(start = 6.dp, end = 6.dp)
+                            .weight(1f),
                         horizontalAlignment = Alignment.Start,
                         verticalArrangement = Arrangement.SpaceBetween
                     ) {
@@ -263,7 +269,7 @@ fun OnboardingScreen(
 
                         Card(
                             modifier = Modifier.fillMaxWidth()
-                                .aspectRatio(1/1f)
+                                .aspectRatio(1 / 1f)
                                 .graphicsLayer {
                                     scaleX = scale
                                     scaleY = scale
@@ -275,14 +281,14 @@ fun OnboardingScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Image(
-                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image3Dark else Res.drawable.image3Light),
+                                    painter = painterResource(if (isSystemInDarkTheme()) Res.drawable.image3Dark else Res.drawable.image3Light),
                                     contentDescription = null,
                                     modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
                         Column(
-                            modifier = Modifier.fillMaxWidth().aspectRatio(2/1f)
+                            modifier = Modifier.fillMaxWidth().aspectRatio(2 / 1f)
                         ) {
                             Spacer(Modifier.height(18.dp))
                             Text(
@@ -339,7 +345,7 @@ fun OnboardingScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            if (pagerState.currentPage > 0){
+            if (pagerState.currentPage > 0) {
                 Card(
                     modifier = Modifier.size(50.dp),
                     shape = CircleShape,
@@ -372,7 +378,7 @@ fun OnboardingScreen(
                 }
             }
 
-            if (pagerState.currentPage < pagerState.pageCount - 1){
+            if (pagerState.currentPage < pagerState.pageCount - 1) {
                 Button(
                     modifier = Modifier.height(50.dp).weight(1f),
                     onClick = {
@@ -399,7 +405,7 @@ fun OnboardingScreen(
                 Button(
                     modifier = Modifier.height(50.dp).weight(1f),
                     onClick = {
-                        navController.navigate(navGraph.Signup.route){
+                        navController.navigate(navGraph.Signup.route) {
                             popUpTo(navGraph.Onboarding.route) {
                                 inclusive = true
                             }

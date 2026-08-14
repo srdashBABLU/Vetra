@@ -51,7 +51,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun WhoIsSettingThisUpScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var selected by remember { mutableStateOf(0) }
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
@@ -91,11 +91,13 @@ fun WhoIsSettingThisUpScreen(
                 }),
             colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background),
             shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, if(selected == 1){
-                if(isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
-            } else {
-                if(isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
-            } )
+            border = BorderStroke(
+                1.dp, if (selected == 1) {
+                    if (isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
+                } else {
+                    if (isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
+                }
+            )
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -110,10 +112,10 @@ fun WhoIsSettingThisUpScreen(
                     Card(
                         modifier = Modifier.size(30.dp),
                         colors = CardDefaults.cardColors(
-                            if(selected == 1){
-                                if(isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
+                            if (selected == 1) {
+                                if (isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
                             } else {
-                                if(isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
+                                if (isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
                             }
                         )
                     ) {
@@ -138,7 +140,7 @@ fun WhoIsSettingThisUpScreen(
                         color = MaterialTheme.colorScheme.onBackground,
                         textAlign = TextAlign.Start,
                         modifier = Modifier.weight(1f),
-                            fontWeight = FontWeight.SemiBold
+                        fontWeight = FontWeight.SemiBold
                     )
                 }
                 Text(
@@ -146,7 +148,7 @@ fun WhoIsSettingThisUpScreen(
                     fontSize = 14.sp,
                     lineHeight = 16.sp,
                     softWrap = true,
-                    color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust700,
+                    color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust700,
                     textAlign = TextAlign.Start
                 )
             }
@@ -163,11 +165,13 @@ fun WhoIsSettingThisUpScreen(
                 }),
             colors = CardDefaults.cardColors(MaterialTheme.colorScheme.background),
             shape = RoundedCornerShape(12.dp),
-            border = BorderStroke(1.dp, if(selected == 2){
-                if(isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
-            } else {
-                if(isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
-            } )
+            border = BorderStroke(
+                1.dp, if (selected == 2) {
+                    if (isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
+                } else {
+                    if (isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
+                }
+            )
         ) {
             Column(
                 modifier = Modifier.fillMaxSize().padding(10.dp),
@@ -182,10 +186,10 @@ fun WhoIsSettingThisUpScreen(
                     Card(
                         modifier = Modifier.size(30.dp),
                         colors = CardDefaults.cardColors(
-                            if(selected == 2){
-                                if(isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
+                            if (selected == 2) {
+                                if (isSystemInDarkTheme()) VetraMainColors.blue800 else VetraMainColors.blue200
                             } else {
-                                if(isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
+                                if (isSystemInDarkTheme()) VetraMainColors.starDust800 else VetraMainColors.starDust200
                             }
                         )
                     ) {
@@ -218,7 +222,7 @@ fun WhoIsSettingThisUpScreen(
                     fontSize = 14.sp,
                     lineHeight = 16.sp,
                     softWrap = true,
-                    color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust700,
+                    color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust700,
                     textAlign = TextAlign.Start
                 )
             }
@@ -230,7 +234,7 @@ fun WhoIsSettingThisUpScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Continue",
                 fontFamily = urbanist_fontFamily(),

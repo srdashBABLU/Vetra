@@ -50,7 +50,7 @@ import vetra.shared.generated.resources.google_50
 fun SignInScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
         horizontalAlignment = Alignment.Start,
@@ -100,7 +100,7 @@ fun SignInScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -127,7 +127,7 @@ fun SignInScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -160,7 +160,7 @@ fun SignInScreen(
                 onClick = {},
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Sign in",
                     fontFamily = urbanist_fontFamily(),
@@ -183,14 +183,14 @@ fun SignInScreen(
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = urbanist_fontFamily(),
                     fontSize = 14.sp,
-                    color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600,
+                    color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600,
                     modifier = Modifier.padding(start = 6.dp, end = 6.dp),
                     lineHeight = 14.sp
                 )
                 HorizontalDivider(modifier = Modifier.weight(1f))
             }
             Spacer(Modifier.height(4.dp))
-            if(getPlatform() == Platform.Ios){
+            if (getPlatform() == Platform.Ios) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp),
                     horizontalArrangement = Arrangement.Center,
@@ -202,7 +202,7 @@ fun SignInScreen(
                         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                         border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                         shape = RoundedCornerShape(8.dp)
-                    ){
+                    ) {
                         Icon(
                             painter = painterResource(Res.drawable.google_50),
                             contentDescription = null,
@@ -226,7 +226,7 @@ fun SignInScreen(
                         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                         border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                         shape = RoundedCornerShape(8.dp)
-                    ){
+                    ) {
                         Icon(
                             painter = painterResource(Res.drawable.apple_50),
                             contentDescription = null,
@@ -256,7 +256,7 @@ fun SignInScreen(
                         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                         border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                         shape = RoundedCornerShape(8.dp)
-                    ){
+                    ) {
                         Icon(
                             painter = painterResource(Res.drawable.google_50),
                             contentDescription = null,
@@ -304,7 +304,7 @@ fun SignInScreen(
                 softWrap = true,
                 modifier = Modifier.clickable(
                     onClick = {
-                        navController.navigate(navGraph.Signup.route){
+                        navController.navigate(navGraph.Signup.route) {
                             popUpTo(navGraph.Login.route) {
                                 inclusive = true
                             }

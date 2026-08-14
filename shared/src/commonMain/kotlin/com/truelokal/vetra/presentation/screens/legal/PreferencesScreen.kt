@@ -55,7 +55,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun PreferencesScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var enabledPreciseLocation by remember { mutableStateOf(true) }
     var enabledLinkedSocialProfiles by remember { mutableStateOf(false) }
     var enabledParentalControl by remember { mutableStateOf(false) }
@@ -138,7 +138,7 @@ fun PreferencesScreen(
             Text(
                 text = "Required",
                 fontSize = 14.sp,
-                color = if(isSystemInDarkTheme()) VetraMainColors.starDust300 else VetraMainColors.starDust800,
+                color = if (isSystemInDarkTheme()) VetraMainColors.starDust300 else VetraMainColors.starDust800,
                 fontFamily = urbanist_fontFamily(),
                 fontWeight = FontWeight.SemiBold
             )
@@ -427,7 +427,7 @@ fun PreferencesScreen(
         Spacer(Modifier.height(20.dp))
         Button(
             onClick = {
-                navController.navigate(navGraph.SetUpScreen.route){
+                navController.navigate(navGraph.SetUpScreen.route) {
                     popUpTo(navGraph.SetUpScreen.route) {
                         inclusive = true
                     }
@@ -435,7 +435,7 @@ fun PreferencesScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Save & Continue",
                 fontFamily = urbanist_fontFamily(),

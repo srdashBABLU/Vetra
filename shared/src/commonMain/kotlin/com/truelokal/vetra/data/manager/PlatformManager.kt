@@ -1,8 +1,8 @@
 package com.truelokal.vetra.data.manager
 
-enum class Platform{
+enum class Platform {
     Android,
     Ios
 }
 
-expect fun getPlatform() : Platform
+expect fun getPlatform(): Platform

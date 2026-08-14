@@ -51,7 +51,7 @@ import vetra.shared.generated.resources.google_50
 fun SignupScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var FullName by remember { mutableStateOf("") }
     var Email by remember { mutableStateOf("") }
     var Phone by remember { mutableStateOf("") }
@@ -99,7 +99,7 @@ fun SignupScreen(
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -125,7 +125,7 @@ fun SignupScreen(
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -152,7 +152,7 @@ fun SignupScreen(
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -179,7 +179,7 @@ fun SignupScreen(
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -211,7 +211,7 @@ fun SignupScreen(
         Button(
             enabled = CheckedBox,
             onClick = {
-                navController.navigate(navGraph.WhomToSetupQuestion.route){
+                navController.navigate(navGraph.WhomToSetupQuestion.route) {
                     popUpTo(navGraph.Signup.route) {
                         inclusive = true
                     }
@@ -219,7 +219,7 @@ fun SignupScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Create account",
                 fontFamily = urbanist_fontFamily(),
@@ -240,13 +240,13 @@ fun SignupScreen(
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = urbanist_fontFamily(),
                 fontSize = 14.sp,
-                color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600,
+                color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600,
                 modifier = Modifier.padding(start = 6.dp, end = 6.dp),
                 lineHeight = 14.sp
             )
             HorizontalDivider(modifier = Modifier.weight(1f))
         }
-        if(getPlatform() == Platform.Ios){
+        if (getPlatform() == Platform.Ios) {
             Row(
                 modifier = Modifier.fillMaxWidth().padding(start = 8.dp, end = 8.dp),
                 horizontalArrangement = Arrangement.Center,
@@ -258,7 +258,7 @@ fun SignupScreen(
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                     border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                     shape = RoundedCornerShape(8.dp)
-                ){
+                ) {
                     Icon(
                         painter = painterResource(Res.drawable.google_50),
                         contentDescription = null,
@@ -282,7 +282,7 @@ fun SignupScreen(
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                     border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                     shape = RoundedCornerShape(8.dp)
-                ){
+                ) {
                     Icon(
                         painter = painterResource(Res.drawable.apple_50),
                         contentDescription = null,
@@ -312,7 +312,7 @@ fun SignupScreen(
                     colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                     border = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground),
                     shape = RoundedCornerShape(8.dp)
-                ){
+                ) {
                     Icon(
                         painter = painterResource(Res.drawable.google_50),
                         contentDescription = null,
@@ -357,7 +357,7 @@ fun SignupScreen(
                 softWrap = true,
                 modifier = Modifier.clickable(
                     onClick = {
-                        navController.navigate(navGraph.Login.route){
+                        navController.navigate(navGraph.Login.route) {
                             popUpTo(navGraph.Signup.route) {
                                 inclusive = true
                             }

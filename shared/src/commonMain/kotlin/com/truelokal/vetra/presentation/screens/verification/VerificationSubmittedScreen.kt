@@ -42,9 +42,10 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun VerificationSubmittedScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(start = 12.dp, end = 12.dp),
+        modifier = Modifier.fillMaxSize().padding(innerPaddingValues)
+            .padding(start = 12.dp, end = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -99,7 +100,7 @@ fun VerificationSubmittedScreen(
         Spacer(Modifier.height(30.dp))
         Button(
             onClick = {
-                navController.navigate(navGraph.VerificationScreen.route){
+                navController.navigate(navGraph.VerificationScreen.route) {
                     popUpTo(navGraph.VerificationIntroScreen.route) {
                         inclusive = true
                     }
@@ -107,7 +108,7 @@ fun VerificationSubmittedScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Continue",
                 fontFamily = urbanist_fontFamily(),

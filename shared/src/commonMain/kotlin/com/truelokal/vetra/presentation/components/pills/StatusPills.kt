@@ -29,13 +29,13 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 @Preview(showBackground = true)
 fun StatusPill(
     status: UserStatus = UserStatus.ACTIVE,
-    width : Dp = if(status.toString().length > 2){
-        60.dp + status.toString().length*5.dp
+    width: Dp = if (status.toString().length > 2) {
+        60.dp + status.toString().length * 5.dp
     } else {
         60.dp
     },
-    color: Color = if(isSystemInDarkTheme()){
-        when(status){
+    color: Color = if (isSystemInDarkTheme()) {
+        when (status) {
             UserStatus.ACTIVE -> VetraMainColors.Green950
             UserStatus.IN_REVIEW -> VetraMainColors.Orange950
             UserStatus.SUSPENDED -> VetraMainColors.red950
@@ -44,7 +44,7 @@ fun StatusPill(
             UserStatus.DISABLED -> VetraMainColors.Orange950
         }
     } else {
-        when(status){
+        when (status) {
             UserStatus.ACTIVE -> VetraMainColors.Green100
             UserStatus.IN_REVIEW -> VetraMainColors.Orange100
             UserStatus.SUSPENDED -> VetraMainColors.red100
@@ -53,8 +53,8 @@ fun StatusPill(
             UserStatus.DISABLED -> VetraMainColors.Orange100
         }
     },
-    textColor : Color =  if(!isSystemInDarkTheme()){
-        when(status){
+    textColor: Color = if (!isSystemInDarkTheme()) {
+        when (status) {
             UserStatus.ACTIVE -> VetraMainColors.Green950
             UserStatus.IN_REVIEW -> VetraMainColors.Orange950
             UserStatus.SUSPENDED -> VetraMainColors.red950
@@ -63,7 +63,7 @@ fun StatusPill(
             UserStatus.DISABLED -> VetraMainColors.Orange950
         }
     } else {
-        when(status){
+        when (status) {
             UserStatus.ACTIVE -> VetraMainColors.Green100
             UserStatus.IN_REVIEW -> VetraMainColors.Orange100
             UserStatus.SUSPENDED -> VetraMainColors.red100
@@ -72,8 +72,8 @@ fun StatusPill(
             UserStatus.DISABLED -> VetraMainColors.Orange100
         }
     },
-    onClick : () -> Unit = {}
-){
+    onClick: () -> Unit = {}
+) {
     Card(
         modifier = Modifier
             .height(30.dp)

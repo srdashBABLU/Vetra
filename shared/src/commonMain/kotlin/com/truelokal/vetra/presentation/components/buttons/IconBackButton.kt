@@ -18,11 +18,14 @@ import androidx.compose.ui.unit.dp
 @Composable
 @Preview(showBackground = true)
 fun IconBackButton(
-    enabled : Boolean = true,
-    onClick : () -> Unit = {},
+    enabled: Boolean = true,
+    onClick: () -> Unit = {},
     shape: Shape = CircleShape,
-    borderStroke: BorderStroke = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground.copy(0.6f))
-){
+    borderStroke: BorderStroke = BorderStroke(
+        0.7.dp,
+        MaterialTheme.colorScheme.onBackground.copy(0.6f)
+    )
+) {
     Button(
         modifier = Modifier,
         enabled = enabled,
@@ -30,7 +33,7 @@ fun IconBackButton(
         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
         shape = shape,
         border = borderStroke
-    ){
+    ) {
         Icon(
             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
             contentDescription = null,

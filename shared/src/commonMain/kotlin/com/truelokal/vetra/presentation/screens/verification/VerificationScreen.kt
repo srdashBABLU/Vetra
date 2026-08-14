@@ -69,7 +69,7 @@ import kotlinx.coroutines.launch
 fun VerificationScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     val pagerState = rememberPagerState(
         initialPage = 0,
         pageCount = { 3 }
@@ -77,7 +77,10 @@ fun VerificationScreen(
     val scope = rememberCoroutineScope()
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(start = 12.dp, end = 12.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPaddingValues)
+            .padding(start = 12.dp, end = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
@@ -111,13 +114,13 @@ fun VerificationScreen(
             state = pagerState,
             modifier = Modifier.fillMaxWidth()
         ) { page ->
-            when(page){
+            when (page) {
                 0 -> Form1()
                 1 -> Form2()
                 2 -> Form3()
             }
         }
-        if (pagerState.currentPage < pagerState.pageCount - 1){
+        if (pagerState.currentPage < pagerState.pageCount - 1) {
             Button(
                 onClick = {
                     scope.launch {
@@ -132,7 +135,7 @@ fun VerificationScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Next",
                     fontFamily = urbanist_fontFamily(),
@@ -145,7 +148,7 @@ fun VerificationScreen(
         } else {
             Button(
                 onClick = {
-                    navController.navigate(navGraph.VerificationSubmittedScreen.route){
+                    navController.navigate(navGraph.VerificationSubmittedScreen.route) {
                         popUpTo(navGraph.VerificationScreen.route) {
                             inclusive = true
                         }
@@ -153,7 +156,7 @@ fun VerificationScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Finish",
                     fontFamily = urbanist_fontFamily(),
@@ -169,13 +172,13 @@ fun VerificationScreen(
 
 @Composable
 @Preview(showBackground = true)
-private fun Form1(){
+private fun Form1() {
     var idType by remember { mutableStateOf("") }
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -239,7 +242,7 @@ private fun Form1(){
                 .clip(RoundedCornerShape(8.dp))
                 .clickable(onClick = {}),
             colors = CardDefaults.cardColors(
-                if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
+                if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
             ),
             shape = RoundedCornerShape(8.dp)
         ) {
@@ -280,7 +283,7 @@ private fun Form1(){
                 .padding(start = 8.dp, end = 8.dp)
                 .clip(RoundedCornerShape(12.dp)),
             colors = CardDefaults.cardColors(
-                if(isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
+                if (isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
             ),
             shape = RoundedCornerShape(12.dp)
         ) {
@@ -308,12 +311,12 @@ private fun Form1(){
 
 @Composable
 @Preview(showBackground = true)
-private fun Form2(){
+private fun Form2() {
 
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f),
+            .aspectRatio(9 / 16f),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
     ) {
@@ -352,7 +355,7 @@ private fun Form2(){
                     .dashedCircleBorder(),
                 shape = CircleShape,
                 colors = CardDefaults.cardColors(
-                    if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
+                    if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue50
                 )
             ) {
                 Row(
@@ -433,7 +436,7 @@ private fun Form2(){
 
 @Composable
 @Preview(showBackground = true)
-private fun Form3(){
+private fun Form3() {
     var linkedIn by remember { mutableStateOf("") }
     var instagram by remember { mutableStateOf("") }
     var facebook by remember { mutableStateOf("") }
@@ -443,7 +446,7 @@ private fun Form3(){
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .aspectRatio(9/16f)
+            .aspectRatio(9 / 16f)
             .verticalScroll(rememberScrollState()),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Top
@@ -491,7 +494,7 @@ private fun Form3(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -518,7 +521,7 @@ private fun Form3(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -545,7 +548,7 @@ private fun Form3(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -572,7 +575,7 @@ private fun Form3(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -599,7 +602,7 @@ private fun Form3(){
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
@@ -613,7 +616,7 @@ private fun Form3(){
                 .padding(start = 8.dp, end = 8.dp)
                 .clip(RoundedCornerShape(12.dp)),
             colors = CardDefaults.cardColors(
-                if(isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
+                if (isSystemInDarkTheme()) VetraMainColors.blue900 else VetraMainColors.blue200
             ),
             shape = RoundedCornerShape(12.dp)
         ) {

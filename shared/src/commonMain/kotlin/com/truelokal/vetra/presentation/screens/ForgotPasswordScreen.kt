@@ -49,7 +49,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun ForgotPasswordScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var emailOrPhone by remember { mutableStateOf("") }
 
     Column(
@@ -65,7 +65,7 @@ fun ForgotPasswordScreen(
             })
             Card(
                 modifier = Modifier.size(100.dp),
-                colors = CardDefaults.cardColors(if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
+                colors = CardDefaults.cardColors(if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
                 shape = CircleShape
             ) {
                 Row(
@@ -120,7 +120,7 @@ fun ForgotPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -134,7 +134,7 @@ fun ForgotPasswordScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Send reset code",
                     fontFamily = urbanist_fontFamily(),
@@ -172,7 +172,7 @@ fun ForgotPasswordScreen(
                 softWrap = true,
                 modifier = Modifier.clickable(
                     onClick = {
-                        navController.navigate(navGraph.Login.route){
+                        navController.navigate(navGraph.Login.route) {
                             popUpTo(navGraph.ForgotPassword.route) {
                                 inclusive = true
                             }

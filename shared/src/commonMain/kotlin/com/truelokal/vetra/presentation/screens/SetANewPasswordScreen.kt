@@ -47,9 +47,9 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 @Composable
 @Preview(showBackground = true)
 fun SetANewPasswordScreen(
-    innerPaddingValues : PaddingValues = PaddingValues(0.dp),
+    innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var newPassword by remember { mutableStateOf("") }
     var confirmNewPassword by remember { mutableStateOf("") }
 
@@ -70,7 +70,7 @@ fun SetANewPasswordScreen(
             Card(
 
                 modifier = Modifier.size(100.dp),
-                colors = CardDefaults.cardColors(if(isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
+                colors = CardDefaults.cardColors(if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
                 shape = CircleShape
             ) {
                 Row(
@@ -124,7 +124,7 @@ fun SetANewPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -152,7 +152,7 @@ fun SetANewPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if(isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -191,7 +191,7 @@ fun SetANewPasswordScreen(
         Spacer(Modifier.height(6.dp))
         Button(
             onClick = {
-                navController.navigate(navGraph.SetNewPasswordSuccess.route){
+                navController.navigate(navGraph.SetNewPasswordSuccess.route) {
                     popUpTo(navGraph.SetNewPassword.route) {
                         inclusive = true
                     }
@@ -199,7 +199,7 @@ fun SetANewPasswordScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Save password",
                 fontFamily = urbanist_fontFamily(),

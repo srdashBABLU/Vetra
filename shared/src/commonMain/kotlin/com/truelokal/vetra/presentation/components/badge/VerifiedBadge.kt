@@ -18,14 +18,14 @@ import androidx.compose.ui.unit.dp
 @Composable
 @Preview(showBackground = true)
 fun VerifiedBadge(
-    verified : Boolean = true,
-    onClick : () -> Unit = {},
+    verified: Boolean = true,
+    onClick: () -> Unit = {},
     scale: Float = 1f
-){
+) {
     Icon(
-        imageVector = if(verified) Icons.Outlined.Verified else Icons.Outlined.GppBad,
+        imageVector = if (verified) Icons.Outlined.Verified else Icons.Outlined.GppBad,
         contentDescription = if (verified) "User Verified" else "User Not Verified",
-        tint = if(verified) MaterialTheme.colorScheme.primary else Color.Gray.copy(0.7f),
+        tint = if (verified) MaterialTheme.colorScheme.primary else Color.Gray.copy(0.7f),
         modifier = Modifier
             .clip(RoundedCornerShape(4.dp))
             .clickable(onClick = onClick)

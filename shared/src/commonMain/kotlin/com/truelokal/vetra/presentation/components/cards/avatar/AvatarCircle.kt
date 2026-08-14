@@ -28,23 +28,23 @@ import io.kamel.image.asyncPainterResource
 @Composable
 @Preview(showBackground = true)
 fun AvatarCircle(
-    imageUrl : String? = null,
+    imageUrl: String? = null,
     name: String = "Deepak Samal",
     type: AvatarCircleType = AvatarCircleType.Medium,
-    imageSize : Dp = when(type){
+    imageSize: Dp = when (type) {
         AvatarCircleType.Small -> 30.dp
         AvatarCircleType.Medium -> 40.dp
         AvatarCircleType.Large -> 70.dp
         AvatarCircleType.ExtraLarge -> 90.dp
     },
-    fontSize : TextUnit = when(type){
+    fontSize: TextUnit = when (type) {
         AvatarCircleType.Small -> 14.sp
         AvatarCircleType.Medium -> 16.sp
         AvatarCircleType.Large -> 22.sp
         AvatarCircleType.ExtraLarge -> 28.sp
     },
-    onClick : () -> Unit = {}
-){
+    onClick: () -> Unit = {}
+) {
     Box(
         modifier = Modifier
             .size(imageSize)
@@ -99,7 +99,7 @@ fun AvatarCircle(
     }
 }
 
-enum class AvatarCircleType{
+enum class AvatarCircleType {
     Small,
     Medium,
     Large,

@@ -44,12 +44,12 @@ import kotlin.time.Duration.Companion.milliseconds
 fun ComponentTestingScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
             .padding(innerPaddingValues)
-            .padding(start = 16.dp ,end = 16.dp),
+            .padding(start = 16.dp, end = 16.dp),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
@@ -70,7 +70,7 @@ fun ComponentTestingScreen(
             VerifiedBadge(verified = false)
         }
         item {
-            VerifiedBadgeWithText( verified = true)
+            VerifiedBadgeWithText(verified = true)
         }
 
         item {

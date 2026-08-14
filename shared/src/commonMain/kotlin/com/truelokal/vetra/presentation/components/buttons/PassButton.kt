@@ -21,26 +21,32 @@ import com.truelokal.vetra.data.manager.urbanist_fontFamily
 @Composable
 @Preview(showBackground = true)
 fun PassButton(
-    enabled : Boolean = true,
-    onClick : () -> Unit = {},
+    enabled: Boolean = true,
+    onClick: () -> Unit = {},
     horizontalPaddingValues: Dp = 2.dp,
     verticalPaddingValues: Dp = 6.dp,
     fontFamily: FontFamily = urbanist_fontFamily(),
     fontWeight: FontWeight = FontWeight.SemiBold,
-    fontSize : TextUnit = 16.sp,
-    lineHeight : TextUnit = 16.sp,
-    text : String = "Pass",
+    fontSize: TextUnit = 16.sp,
+    lineHeight: TextUnit = 16.sp,
+    text: String = "Pass",
     shape: RoundedCornerShape = RoundedCornerShape(6.dp),
-    borderStroke: BorderStroke = BorderStroke(0.7.dp, MaterialTheme.colorScheme.onBackground.copy(0.6f))
-){
+    borderStroke: BorderStroke = BorderStroke(
+        0.7.dp,
+        MaterialTheme.colorScheme.onBackground.copy(0.6f)
+    )
+) {
     Button(
-        modifier = Modifier.padding(horizontal = horizontalPaddingValues, vertical =  verticalPaddingValues),
+        modifier = Modifier.padding(
+            horizontal = horizontalPaddingValues,
+            vertical = verticalPaddingValues
+        ),
         enabled = enabled,
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
         shape = shape,
         border = borderStroke
-    ){
+    ) {
         Text(
             text = text,
             color = MaterialTheme.colorScheme.onBackground,

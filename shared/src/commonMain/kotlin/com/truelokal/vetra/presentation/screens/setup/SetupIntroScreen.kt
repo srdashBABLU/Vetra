@@ -47,7 +47,7 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 fun SetupIntroScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -105,7 +105,7 @@ fun SetupIntroScreen(
                 Icon(
                     imageVector = Icons.Outlined.Person,
                     contentDescription = null,
-                    tint = if(isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
+                    tint = if (isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
                 )
                 Text(
                     text = "Basics",
@@ -123,7 +123,7 @@ fun SetupIntroScreen(
                 Icon(
                     imageVector = Icons.Outlined.Groups,
                     contentDescription = null,
-                    tint = if(isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
+                    tint = if (isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
                 )
                 Text(
                     text = "Community",
@@ -141,7 +141,7 @@ fun SetupIntroScreen(
                 Icon(
                     imageVector = Icons.Outlined.BusinessCenter,
                     contentDescription = null,
-                    tint = if(isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
+                    tint = if (isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
                 )
                 Text(
                     text = "Career",
@@ -159,7 +159,7 @@ fun SetupIntroScreen(
                 Icon(
                     imageVector = Icons.Outlined.CameraFront,
                     contentDescription = null,
-                    tint = if(isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
+                    tint = if (isSystemInDarkTheme()) VetraMainColors.blue400 else VetraMainColors.blue700
                 )
                 Text(
                     text = "Photo",
@@ -174,7 +174,7 @@ fun SetupIntroScreen(
         Spacer(Modifier.width(1.dp).weight(0.8f))
         Button(
             onClick = {
-                navController.navigate(navGraph.SetUpScreen.route){
+                navController.navigate(navGraph.SetUpScreen.route) {
                     popUpTo(navGraph.SetUpScreen.route) {
                         inclusive = true
                     }
@@ -182,7 +182,7 @@ fun SetupIntroScreen(
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
             colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-        ){
+        ) {
             Text(
                 text = "Let's begin",
                 fontFamily = urbanist_fontFamily(),

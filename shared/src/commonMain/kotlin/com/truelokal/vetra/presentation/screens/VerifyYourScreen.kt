@@ -68,7 +68,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.seconds
 
-enum class BasicVerifyType{
+enum class BasicVerifyType {
     Phone,
     Email
 }
@@ -76,16 +76,16 @@ enum class BasicVerifyType{
 @Composable
 @Preview(showBackground = true)
 fun VerifyYourScreen(
-    verify : BasicVerifyType = BasicVerifyType.Phone,
-    sentTo : String = if(verify == BasicVerifyType.Phone) "+91 1234567890" else "hello@example.com",
+    verify: BasicVerifyType = BasicVerifyType.Phone,
+    sentTo: String = if (verify == BasicVerifyType.Phone) "+91 1234567890" else "hello@example.com",
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
     navController: NavController = rememberNavController()
-){
+) {
     var otpValue by remember { mutableStateOf(1) }
     var time by remember { mutableStateOf(59) }
     val scope = rememberCoroutineScope()
 
-    if(time >= 1){
+    if (time >= 1) {
         scope.launch {
             delay(1.seconds)
             time--
@@ -161,7 +161,7 @@ fun VerifyYourScreen(
                 )
             }
             Row {
-                if(time < 1){
+                if (time < 1) {
                     Text(
                         text = "Resend Code",
                         color = VetraMainColors.blue500,
@@ -193,7 +193,7 @@ fun VerifyYourScreen(
                 },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
-            ){
+            ) {
                 Text(
                     text = "Verify",
                     fontFamily = urbanist_fontFamily(),
@@ -227,7 +227,7 @@ fun VerifyYourScreen(
                     color = VetraMainColors.blue500,
                     modifier = Modifier.clickable(
                         onClick = {
-                            navController.navigate(navGraph.ForgotPassword.route){
+                            navController.navigate(navGraph.ForgotPassword.route) {
                                 popUpTo(navGraph.OtpScreen.route) {
                                     inclusive = true
                                 }
@@ -297,7 +297,7 @@ fun OtpField(
                 },
 
                 modifier = Modifier
-                    .aspectRatio(1/1.05f)
+                    .aspectRatio(1 / 1.05f)
                     .focusRequester(focusRequesters[index])
                     .onKeyEvent { event ->
 

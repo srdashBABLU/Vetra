@@ -28,17 +28,17 @@ import com.truelokal.vetra.data.manager.urbanist_fontFamily
 @Composable
 @Preview(showBackground = true)
 fun VerifiedBadgeWithText(
-    verified : Boolean = true,
-    onClick : () -> Unit = {},
+    verified: Boolean = true,
+    onClick: () -> Unit = {},
     scale: Float = 1f,
     fontFamily: FontFamily = urbanist_fontFamily(),
     fontWeight: FontWeight = FontWeight.SemiBold,
-    fontSize : TextUnit = 16.sp,
-    lineHeight : TextUnit = 16.sp
-){
+    fontSize: TextUnit = 16.sp,
+    lineHeight: TextUnit = 16.sp
+) {
     Card(
         modifier = Modifier
-            .width(if(verified) 100.dp else 150.dp)
+            .width(if (verified) 100.dp else 150.dp)
             .height(30.dp)
             .clip(RoundedCornerShape(6.dp))
             .clickable(onClick = onClick),
@@ -56,8 +56,8 @@ fun VerifiedBadgeWithText(
             )
             Spacer(Modifier.width(2.dp))
             Text(
-                text = if(verified) "Verified" else "Not Verified",
-                color = if(verified) MaterialTheme.colorScheme.primary else Color.Gray.copy(0.7f),
+                text = if (verified) "Verified" else "Not Verified",
+                color = if (verified) MaterialTheme.colorScheme.primary else Color.Gray.copy(0.7f),
                 fontFamily = fontFamily,
                 fontWeight = fontWeight,
                 fontSize = fontSize,

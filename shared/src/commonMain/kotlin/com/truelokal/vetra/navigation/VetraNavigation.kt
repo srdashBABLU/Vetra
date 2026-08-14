@@ -33,7 +33,7 @@ import com.truelokal.vetra.presentation.screens.verification.VerificationSubmitt
 @Preview(showBackground = true)
 fun VetraNavigation(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp)
-){
+) {
     val navController = rememberNavController()
     NavHost(
         navController = navController,
@@ -94,7 +94,7 @@ fun VetraNavigation(
                 targetAlpha = 0.96f
             )
         }
-    ){
+    ) {
         composable(navGraph.Splash.route) {
             SplashScreen(navController, innerPaddingValues)
         }
@@ -117,7 +117,10 @@ fun VetraNavigation(
         }
 
         composable(navGraph.ComponentTesting.route) {
-            ComponentTestingScreen(innerPaddingValues = innerPaddingValues, navController = navController)
+            ComponentTestingScreen(
+                innerPaddingValues = innerPaddingValues,
+                navController = navController
+            )
         }
         composable(navGraph.Signup.route) {
             SignupScreen(innerPaddingValues, navController)
@@ -141,7 +144,7 @@ fun VetraNavigation(
             VerificationIntroScreen(innerPaddingValues, navController)
         }
 
-        composable(navGraph.VerificationScreen.route){
+        composable(navGraph.VerificationScreen.route) {
             VerificationScreen(innerPaddingValues, navController)
         }
 
@@ -150,7 +153,7 @@ fun VetraNavigation(
         }
 
         // Legal
-        composable(navGraph.PreferencesScreen.route){
+        composable(navGraph.PreferencesScreen.route) {
             PreferencesScreen(innerPaddingValues, navController)
         }
 
@@ -163,7 +166,7 @@ fun VetraNavigation(
         }
 
         composable(navGraph.OtpScreen.route) {
-            VerifyYourScreen(innerPaddingValues = innerPaddingValues, navController =  navController)
+            VerifyYourScreen(innerPaddingValues = innerPaddingValues, navController = navController)
         }
 
         composable(navGraph.SetNewPassword.route) {

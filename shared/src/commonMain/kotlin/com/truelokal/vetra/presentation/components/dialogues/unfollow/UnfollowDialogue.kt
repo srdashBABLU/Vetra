@@ -26,7 +26,10 @@ fun UnfollowDialogue(
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = {
-            AvatarCircle(type = AvatarCircleType.Large, imageUrl = "https://plus.unsplash.com/premium_photo-1683121366070-5ceb7e007a97?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D"){}
+            AvatarCircle(
+                type = AvatarCircleType.Large,
+                imageUrl = "https://plus.unsplash.com/premium_photo-1683121366070-5ceb7e007a97?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D"
+            ) {}
         },
         title = {
             Text(
@@ -70,12 +73,12 @@ fun UnfollowDialoguePreview() {
             onClick = {
                 state = true
             }
-        ){
+        ) {
             Text(
                 text = "Open Dialogue"
             )
         }
-        if(state){
+        if (state) {
             UnfollowDialogue(
                 onDismiss = {
                     state = false
