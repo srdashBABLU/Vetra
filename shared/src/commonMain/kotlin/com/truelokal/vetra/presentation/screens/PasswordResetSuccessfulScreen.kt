@@ -79,7 +79,8 @@ fun PasswordResetSuccess(
         )
         Spacer(Modifier.height(8.dp))
         Text(
-            text = "Your password has been updated. You can use your new password to sign in and continue your search.",
+            text = "Your password has been updated. You can use " +
+                    "your new password to sign in and continue your search.",
             fontSize = 18.sp,
             fontFamily = urbanist_fontFamily(),
             fontWeight = FontWeight.Normal,

@@ -54,7 +54,10 @@ fun SetANewPasswordScreen(
     var confirmNewPassword by remember { mutableStateOf("") }
 
     Column(
-        modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPaddingValues)
+            .padding(16.dp),
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.SpaceBetween
     ) {
@@ -70,7 +73,12 @@ fun SetANewPasswordScreen(
             Card(
 
                 modifier = Modifier.size(100.dp),
-                colors = CardDefaults.cardColors(if (isSystemInDarkTheme()) VetraMainColors.blue950 else VetraMainColors.blue100),
+                colors = CardDefaults.cardColors(
+                    if (isSystemInDarkTheme())
+                        VetraMainColors.blue950
+                    else
+                        VetraMainColors.blue100
+                ),
                 shape = CircleShape
             ) {
                 Row(
@@ -98,7 +106,8 @@ fun SetANewPasswordScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "Choose something you haven't used before. Your new password must be different from previously used passwords.",
+                text = "Choose something you haven't used before. Your " +
+                        "new password must be different from previously used passwords.",
                 fontSize = 18.sp,
                 fontFamily = urbanist_fontFamily(),
                 fontWeight = FontWeight.Normal
@@ -124,7 +133,10 @@ fun SetANewPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme())
+                                VetraMainColors.starDust400
+                            else
+                                VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -152,7 +164,10 @@ fun SetANewPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme())
+                                VetraMainColors.starDust400
+                            else
+                                VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),
@@ -198,7 +213,9 @@ fun SetANewPasswordScreen(
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
-            colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
+            colors = ButtonDefaults.buttonColors(
+                MaterialTheme.colorScheme.onBackground
+            )
         ) {
             Text(
                 text = "Save password",

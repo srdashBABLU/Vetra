@@ -91,7 +91,8 @@ fun ForgotPasswordScreen(
                 textAlign = TextAlign.Start
             )
             Text(
-                text = "Enter your registered phone number or email and we'll send you a reset code. to get back into your account.",
+                text = "Enter your registered phone number or email " +
+                        "and we'll send you a reset code. to get back into your account.",
                 fontWeight = FontWeight.SemiBold,
                 fontFamily = urbanist_fontFamily(),
                 fontSize = 18.sp,
@@ -120,7 +121,10 @@ fun ForgotPasswordScreen(
                             fontWeight = FontWeight.SemiBold,
                             fontFamily = urbanist_fontFamily(),
                             fontSize = 14.sp,
-                            color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                            color = if (isSystemInDarkTheme())
+                                VetraMainColors.starDust400
+                            else
+                                VetraMainColors.starDust600
                         )
                     },
                     shape = RoundedCornerShape(8.dp),

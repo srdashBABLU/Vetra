@@ -225,7 +225,10 @@ private fun Form1() {
                         fontWeight = FontWeight.SemiBold,
                         fontFamily = urbanist_fontFamily(),
                         fontSize = 14.sp,
-                        color = if (isSystemInDarkTheme()) VetraMainColors.starDust400 else VetraMainColors.starDust600
+                        color = if (isSystemInDarkTheme())
+                                    VetraMainColors.starDust400
+                                else
+                                    VetraMainColors.starDust600
                     )
                 },
                 shape = RoundedCornerShape(8.dp),
