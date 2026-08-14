@@ -26,6 +26,7 @@ import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationScreen
+import com.truelokal.vetra.presentation.screens.verification.VerificationSubmittedScreen
 
 @Composable
 @Preview(showBackground = true)
@@ -141,6 +142,10 @@ fun VetraNavigation(
 
         composable(navGraph.VerificationScreen.route){
             VerificationScreen(innerPaddingValues, navController)
+        }
+
+        composable(navGraph.VerificationSubmittedScreen.route) {
+            VerificationSubmittedScreen(innerPaddingValues, navController)
         }
 
         composable(navGraph.Login.route) {

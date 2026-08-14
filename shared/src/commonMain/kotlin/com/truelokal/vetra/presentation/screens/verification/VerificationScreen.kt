@@ -145,8 +145,8 @@ fun VerificationScreen(
         } else {
             Button(
                 onClick = {
-                    navController.navigate(navGraph.VerificationIntroScreen.route){
-                        popUpTo(navGraph.SetUpScreen.route) {
+                    navController.navigate(navGraph.VerificationSubmittedScreen.route){
+                        popUpTo(navGraph.VerificationScreen.route) {
                             inclusive = true
                         }
                     }
