@@ -20,6 +20,7 @@ enum class navGraph {
     SetNewPasswordSuccess,
     TermsAndConditions,
     PrivacyPolicy,
+    PreferencesScreen,
     OtpScreen,
 }
 

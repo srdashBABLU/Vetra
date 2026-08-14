@@ -22,6 +22,7 @@ import com.truelokal.vetra.presentation.screens.SignupScreen
 import com.truelokal.vetra.presentation.screens.SplashScreen
 import com.truelokal.vetra.presentation.screens.VerifyYourScreen
 import com.truelokal.vetra.presentation.screens.WhoIsSettingThisUpScreen
+import com.truelokal.vetra.presentation.screens.legal.PreferencesScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -146,6 +147,11 @@ fun VetraNavigation(
 
         composable(navGraph.VerificationSubmittedScreen.route) {
             VerificationSubmittedScreen(innerPaddingValues, navController)
+        }
+
+        // Legal
+        composable(navGraph.PreferencesScreen.route){
+            PreferencesScreen(innerPaddingValues, navController)
         }
 
         composable(navGraph.Login.route) {
