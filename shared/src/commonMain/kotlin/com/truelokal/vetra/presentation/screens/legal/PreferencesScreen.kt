@@ -1,7 +1,5 @@
 package com.truelokal.vetra.presentation.screens.legal
 
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -30,8 +28,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.ToggleButton
-import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -52,7 +48,6 @@ import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
 import com.truelokal.vetra.navigation.route
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
-import com.truelokal.vetra.presentation.theme.VetraColors
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 
 @Composable
