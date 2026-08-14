@@ -2,7 +2,9 @@ package com.truelokal.vetra.presentation.screens
 
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -29,6 +31,7 @@ import androidx.compose.material.icons.outlined.VerifiedUser
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -54,7 +58,16 @@ import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
 import com.truelokal.vetra.navigation.route
+import io.kamel.image.asyncPainterResource
 import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.painterResource
+import vetra.shared.generated.resources.Res
+import vetra.shared.generated.resources.image1Dark
+import vetra.shared.generated.resources.image1Light
+import vetra.shared.generated.resources.image2Dark
+import vetra.shared.generated.resources.image2Light
+import vetra.shared.generated.resources.image3Dark
+import vetra.shared.generated.resources.image3Light
 import kotlin.math.absoluteValue
 
 @Suppress("FrequentlyChangingValue")
@@ -136,11 +149,10 @@ fun OnboardingScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.VerifiedUser,
-                                    contentDescription = "Verified USer icon",
-                                    modifier = Modifier.size(100.dp),
-                                    tint = if(isSystemInDarkTheme()) Color.White else Color.Black
+                                Image(
+                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image1Dark else Res.drawable.image1Light),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
@@ -203,11 +215,10 @@ fun OnboardingScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Handshake,
-                                    contentDescription = "Handshake icon",
-                                    modifier = Modifier.size(100.dp),
-                                    tint = if(isSystemInDarkTheme()) Color.White else Color.Black
+                                Image(
+                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image2Dark else Res.drawable.image2Light),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
@@ -270,11 +281,10 @@ fun OnboardingScreen(
                                 horizontalArrangement = Arrangement.Center,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Group,
-                                    contentDescription = "Group USer icon",
-                                    modifier = Modifier.size(100.dp),
-                                    tint = if(isSystemInDarkTheme()) Color.White else Color.Black
+                                Image(
+                                    painter = painterResource(if(isSystemInDarkTheme()) Res.drawable.image3Dark else Res.drawable.image3Light),
+                                    contentDescription = null,
+                                    modifier = Modifier.fillMaxSize()
                                 )
                             }
                         }
