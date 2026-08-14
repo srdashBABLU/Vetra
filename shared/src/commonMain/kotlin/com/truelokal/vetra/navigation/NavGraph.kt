@@ -10,6 +10,7 @@ enum class navGraph {
     SetUpIntroScreen,
     SetUpScreen,
     VerificationIntroScreen,
+    VerificationScreen,
     WhomToSetupQuestion,
     ProfileSetupQuestions,
     ForgotPassword,
