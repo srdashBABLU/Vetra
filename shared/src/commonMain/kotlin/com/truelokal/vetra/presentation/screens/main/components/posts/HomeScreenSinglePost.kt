@@ -47,10 +47,10 @@ import io.ktor.sse.SPACE
 @Preview(showBackground = true)
 fun HomeScreenSinglePost(
     name : String = "alisha02910",
-    profileImageUrl : String = "",
+    profileImageUrl : String = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRroerK-GDVgI3XNQsbCNMqqC2_mOEvch2rFAVgDUrHRDuIXNs8CeDg35Td&s=10",
     verified : Boolean = true,
     infoShort : String = "Ai Content",
-    postImage : String = "",
+    postImage : String = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTLl6NdZe3LMNsP1WlrZIHYyCmcxD9-lJFUjVeWDP_rvQ&s",
     likeCount : Int = 0,
     commentCount : Int = 0,
     shareCount : Int = 0,
@@ -77,7 +77,7 @@ fun HomeScreenSinglePost(
             ) {
                 AvatarCircle(
                     type = AvatarCircleType.Small,
-                    imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRroerK-GDVgI3XNQsbCNMqqC2_mOEvch2rFAVgDUrHRDuIXNs8CeDg35Td&s=10"
+                    imageUrl = profileImageUrl
                 ) {  }
                 Spacer(Modifier.width(4.dp))
                 Column (
@@ -110,7 +110,7 @@ fun HomeScreenSinglePost(
         }
         KamelImage(
             resource = {
-                asyncPainterResource("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRroerK-GDVgI3XNQsbCNMqqC2_mOEvch2rFAVgDUrHRDuIXNs8CeDg35Td&s=10")
+                asyncPainterResource(postImage)
             },
             contentDescription = null,
             modifier = Modifier.scale(1.05f).fillMaxWidth().aspectRatio(1f),

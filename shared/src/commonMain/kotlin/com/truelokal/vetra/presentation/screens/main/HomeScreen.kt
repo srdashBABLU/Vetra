@@ -42,7 +42,7 @@ fun HomeScreen(
             HomeScreenSinglePost()
         }
         item {
-            HomeScreenSinglePost()
+            HomeScreenSinglePost(postImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlw4Xp44bTv0ALCgfK7nlVz84CNYcnh2OCcE3f9nkeBaGkQw-YsBuV2AU3&s=10")
         }
         item {
             HomeScreenSinglePost()
