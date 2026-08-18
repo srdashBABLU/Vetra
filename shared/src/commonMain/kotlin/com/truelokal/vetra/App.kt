@@ -13,10 +13,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Message
 import androidx.compose.material.icons.automirrored.rounded.Message
+import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.outlined.AccountCircle
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -112,11 +114,13 @@ fun App() {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(24.dp))
                                     .clickable(onClick = {
-                                        navController.navigate(navGraph.Home.route){
-                                            popUpTo(navGraph.Home.route) {
-                                                inclusive = false
+                                        if(currentRoute != navGraph.Home.route){
+                                            navController.navigate(navGraph.Home.route){
+                                                popUpTo(navGraph.Home.route) {
+                                                    inclusive = false
+                                                }
+                                                launchSingleTop = true
                                             }
-                                            launchSingleTop = true
                                         }
                                     }),
                                 shape = RoundedCornerShape(24.dp),
@@ -133,7 +137,7 @@ fun App() {
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Home,
+                                    imageVector = if(currentRoute == navGraph.Home.route) Icons.Rounded.Home else Icons.Outlined.Home,
                                     contentDescription = "Home",
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                                 )
@@ -143,11 +147,13 @@ fun App() {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(24.dp))
                                     .clickable(onClick = {
-                                        navController.navigate(navGraph.Community.route){
-                                            popUpTo(navGraph.Home.route) {
-                                                inclusive = false
+                                        if(currentRoute != navGraph.Community.route){
+                                            navController.navigate(navGraph.Community.route){
+                                                popUpTo(navGraph.Home.route) {
+                                                    inclusive = false
+                                                }
+                                                launchSingleTop = true
                                             }
-                                            launchSingleTop = true
                                         }
                                     }),
                                 shape = RoundedCornerShape(24.dp),
@@ -164,7 +170,7 @@ fun App() {
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Group,
+                                    imageVector = if(currentRoute == navGraph.Community.route) Icons.Rounded.Group else Icons.Outlined.Group,
                                     contentDescription = "Community",
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                                 )
@@ -174,11 +180,13 @@ fun App() {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(24.dp))
                                     .clickable(onClick = {
-                                        navController.navigate(navGraph.Matrimony.route){
-                                            popUpTo(navGraph.Home.route) {
-                                                inclusive = false
+                                        if(currentRoute != navGraph.Matrimony.route){
+                                            navController.navigate(navGraph.Matrimony.route){
+                                                popUpTo(navGraph.Home.route) {
+                                                    inclusive = false
+                                                }
+                                                launchSingleTop = true
                                             }
-                                            launchSingleTop = true
                                         }
                                     }),
                                 shape = RoundedCornerShape(24.dp),
@@ -195,7 +203,7 @@ fun App() {
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Favorite,
+                                    imageVector = if(currentRoute == navGraph.Matrimony.route) Icons.Rounded.Favorite else Icons.Outlined.FavoriteBorder,
                                     contentDescription = "Matrimony",
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                                 )
@@ -205,11 +213,13 @@ fun App() {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(24.dp))
                                     .clickable(onClick = {
-                                        navController.navigate(navGraph.Messages.route){
-                                            popUpTo(navGraph.Home.route) {
-                                                inclusive = false
+                                        if(currentRoute != navGraph.Messages.route){
+                                            navController.navigate(navGraph.Messages.route){
+                                                popUpTo(navGraph.Home.route) {
+                                                    inclusive = false
+                                                }
+                                                launchSingleTop = true
                                             }
-                                            launchSingleTop = true
                                         }
                                     }),
                                 shape = RoundedCornerShape(24.dp),
@@ -226,7 +236,7 @@ fun App() {
                                 )
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Message,
+                                    imageVector = if(currentRoute == navGraph.Messages.route) Icons.AutoMirrored.Rounded.Message else Icons.AutoMirrored.Outlined.Message,
                                     contentDescription = "Messages",
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                                 )
@@ -236,11 +246,13 @@ fun App() {
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(24.dp))
                                     .clickable(onClick = {
-                                        navController.navigate(navGraph.Account.route){
-                                            popUpTo(navGraph.Home.route) {
-                                                inclusive = false
+                                        if(currentRoute != navGraph.Account.route){
+                                            navController.navigate(navGraph.Account.route){
+                                                popUpTo(navGraph.Home.route) {
+                                                    inclusive = false
+                                                }
+                                                launchSingleTop = true
                                             }
-                                            launchSingleTop = true
                                         }
                                     }),
                                 shape = RoundedCornerShape(24.dp),
@@ -257,8 +269,7 @@ fun App() {
                                 )
                             ) {
                                 Icon(
-                                    imageVector =
-                                        Icons.Rounded.AccountCircle,
+                                    imageVector = if(currentRoute != navGraph.Account.route) Icons.Outlined.AccountCircle else Icons.Filled.AccountCircle,
                                     contentDescription = "Account",
                                     modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 8.dp)
                                 )

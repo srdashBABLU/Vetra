@@ -1,6 +1,7 @@
 package com.truelokal.vetra.presentation.components.buttons
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -19,6 +20,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
+import com.truelokal.vetra.presentation.theme.VetraMainColors
 
 @Composable
 @Preview(showBackground = true)
@@ -39,19 +41,19 @@ fun FollowButton(
         FollowStatus.Requested -> "Requested"
     },
     textColor: Color = when (status) {
-        FollowStatus.Follow -> MaterialTheme.colorScheme.onPrimary
+        FollowStatus.Follow -> MaterialTheme.colorScheme.onBackground
         FollowStatus.Following -> MaterialTheme.colorScheme.onBackground
-        FollowStatus.Requested -> MaterialTheme.colorScheme.onPrimary.copy(0.6f)
+        FollowStatus.Requested -> MaterialTheme.colorScheme.onBackground
     },
     backgroundColor: Color = when (status) {
-        FollowStatus.Follow -> MaterialTheme.colorScheme.primary
-        FollowStatus.Following -> MaterialTheme.colorScheme.background
-        FollowStatus.Requested -> MaterialTheme.colorScheme.primary.copy(0.6f)
+        FollowStatus.Follow -> if(!isSystemInDarkTheme()) VetraMainColors.starDust200 else VetraMainColors.starDust800
+        FollowStatus.Following -> if(!isSystemInDarkTheme()) VetraMainColors.starDust300 else VetraMainColors.starDust700
+        FollowStatus.Requested -> if(!isSystemInDarkTheme()) VetraMainColors.starDust300 else VetraMainColors.starDust700
     },
     shape: RoundedCornerShape = RoundedCornerShape(6.dp),
     borderStroke: BorderStroke = BorderStroke(
-        0.7.dp,
-        MaterialTheme.colorScheme.onBackground.copy(0.6f)
+        0.dp,
+        MaterialTheme.colorScheme.onBackground
     )
 ) {
     Button(
@@ -63,7 +65,7 @@ fun FollowButton(
         onClick = onClick,
         colors = ButtonDefaults.buttonColors(backgroundColor),
         shape = shape,
-        border = borderStroke
+//        border = borderStroke
     ) {
         Text(
             text = text,

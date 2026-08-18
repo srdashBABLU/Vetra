@@ -42,6 +42,18 @@ fun HomeScreen(
             HomeScreenSinglePost()
         }
         item {
+            HomeScreenSinglePost(postImage = "https://images.unsplash.com/photo-1485470733090-0aae1788d5af?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8d2FsbHBhcGVyJTIwNGt8ZW58MHx8MHx8fDA%3D")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://wallpapercave.com/wp/wp16386838.webp")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://4kwallpapers.com/images/walls/thumbs_3t/13613.jpg")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://4kwallpapers.com/images/walls/thumbs_3t/324.jpg")
+        }
+        item {
             HomeScreenSinglePost(postImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlw4Xp44bTv0ALCgfK7nlVz84CNYcnh2OCcE3f9nkeBaGkQw-YsBuV2AU3&s=10")
         }
         item {

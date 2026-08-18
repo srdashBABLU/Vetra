@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
@@ -62,13 +63,13 @@ fun HomeScreenStatusBar(
             OtherStatus(navController = navController, name = "Subashini Snigdha", imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRroerK-GDVgI3XNQsbCNMqqC2_mOEvch2rFAVgDUrHRDuIXNs8CeDg35Td&s=10")
         }
         item {
-            OtherStatus(navController = navController, name = "Ashok Mishra")
+            OtherStatus(navController = navController, name = "Ashok Mishra", imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAfNQXtUUS81yEEeZXXvY4Ux-48HfUCGQq_E1x6PISTyzhVfeGMLtMWjYy&s=10")
         }
         item {
-            OtherStatus(navController = navController, name = "Kishor Khuntia")
+            OtherStatus(navController = navController, name = "Kishor Khuntia", imageUrl = "https://plus.unsplash.com/premium_photo-1689568126014-06fea9d5d341?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D")
         }
         item {
-            OtherStatus(navController = navController, name = "Kshirodh Bhoi")
+            OtherStatus(navController = navController, name = "Kshirodh Bhoi", imageUrl = "https://images.ctfassets.net/h6goo9gw1hh6/2sNZtFAWOdP1lmQ33VwRN3/24e953b920a9cd0ff2e1d587742a2472/1-intro-photo-final.jpg?w=1200&h=992&fl=progressive&q=70&fm=jpg")
         }
         item {
             OtherStatus(navController = navController, name = "Kishan Thakur", imageUrl = "https://plus.unsplash.com/premium_photo-1690407617542-2f210cf20d7e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZmlsZXxlbnwwfHwwfHx8MA%3D%3D")
@@ -77,13 +78,13 @@ fun HomeScreenStatusBar(
             OtherStatus(navController = navController, name = "Ananya Pandey", hasStatus = false, imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRroerK-GDVgI3XNQsbCNMqqC2_mOEvch2rFAVgDUrHRDuIXNs8CeDg35Td&s=10")
         }
         item {
-            OtherStatus(navController = navController, hasStatus = false)
+            OtherStatus(navController = navController, hasStatus = false , imageUrl = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRAfNQXtUUS81yEEeZXXvY4Ux-48HfUCGQq_E1x6PISTyzhVfeGMLtMWjYy&s=10")
         }
         item {
             OtherStatus(navController = navController, hasStatus = false)
         }
         item {
-            OtherStatus(navController = navController, hasStatus = false)
+            OtherStatus(navController = navController, hasStatus = false, imageUrl = "https://plus.unsplash.com/premium_photo-1689568126014-06fea9d5d341?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8cHJvZmlsZSUyMHBpY3R1cmV8ZW58MHx8MHx8fDA%3D")
         }
         item {
             OtherStatus(navController = navController, hasStatus = false)
@@ -97,21 +98,25 @@ fun StatusCircle(
     navController: NavController = rememberNavController(),
     imageUrl : String = "",
     hasStatus : Boolean = true,
-    borderColor: Color = if(hasStatus) VetraMainColors.blue500 else VetraMainColors.starDust500
+    borderColor: Color = if(hasStatus) VetraMainColors.blue600 else VetraMainColors.starDust300,
+    borderWidth : Dp = 2.dp
 ){
     val context = rememberPlatformContext()
     Card(
         modifier = Modifier
             .height(78.dp)
             .aspectRatio(1f)
-            .padding(3.dp)
             .clip(CircleShape)
-            .combinedClickable(onLongClick = {
-                HapticManager.vibrate(context)
-            }, onClick = {}),
+            .combinedClickable(
+                onClick = {},
+                onLongClick = {
+                    HapticManager.vibrate(context)
+                }
+            )
+            .dashedCircleBorder(width = borderWidth, color = borderColor, dashLength = 4.dp, gapLength = 0.dp)
+            .padding(3.dp),
         shape = CircleShape,
-        colors = CardDefaults.cardColors(),
-        border = BorderStroke(2.dp, borderColor)
+        colors = CardDefaults.cardColors()
     ) {
         Row(
             modifier = Modifier.fillMaxSize(),
