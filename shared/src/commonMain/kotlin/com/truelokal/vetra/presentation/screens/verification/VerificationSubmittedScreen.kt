@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -32,6 +33,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
 import com.truelokal.vetra.navigation.route
@@ -41,7 +44,10 @@ import com.truelokal.vetra.presentation.theme.VetraMainColors
 @Preview(showBackground = true)
 fun VerificationSubmittedScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
-    navController: NavController = rememberNavController()
+    navController: NavController = rememberNavController(),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues)
@@ -100,10 +106,13 @@ fun VerificationSubmittedScreen(
         Spacer(Modifier.height(30.dp))
         Button(
             onClick = {
-                navController.navigate(navGraph.VerificationScreen.route) {
-                    popUpTo(navGraph.VerificationIntroScreen.route) {
+                appSettings.setVerificationCompleted(true)
+                navController.navigate(navGraph.Home.route) {
+                    popUpTo(0) {
                         inclusive = true
                     }
+
+                    launchSingleTop = true
                 }
             },
             modifier = Modifier.fillMaxWidth().height(50.dp),
