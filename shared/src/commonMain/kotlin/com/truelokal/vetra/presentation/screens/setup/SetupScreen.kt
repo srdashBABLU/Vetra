@@ -48,6 +48,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.data.manager.dashedCircleBorder
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
@@ -60,7 +62,10 @@ import kotlinx.coroutines.launch
 @Preview(showBackground = true)
 fun SetupScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
-    navController: NavController = rememberNavController()
+    navController: NavController = rememberNavController(),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
     val pagerState = rememberPagerState(
         initialPage = 0,
@@ -140,6 +145,7 @@ fun SetupScreen(
         } else {
             Button(
                 onClick = {
+                    appSettings.setSetupCompleted(true)
                     navController.navigate(navGraph.VerificationIntroScreen.route) {
                         popUpTo(navGraph.SetUpScreen.route) {
                             inclusive = true

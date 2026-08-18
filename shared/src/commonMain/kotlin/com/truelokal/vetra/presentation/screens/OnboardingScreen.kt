@@ -33,6 +33,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,8 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.util.lerp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.navigation.navGraph
 import com.truelokal.vetra.navigation.route
@@ -69,7 +72,10 @@ import kotlin.math.absoluteValue
 @Preview(showBackground = true)
 fun OnboardingScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
-    navController: NavController = rememberNavController()
+    navController: NavController = rememberNavController(),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
     val pagerState = rememberPagerState(
         initialPage = 0,
@@ -405,8 +411,9 @@ fun OnboardingScreen(
                 Button(
                     modifier = Modifier.height(50.dp).weight(1f),
                     onClick = {
+                        appSettings.setOnboardingCompleted(true)
                         navController.navigate(navGraph.Signup.route) {
-                            popUpTo(navGraph.Onboarding.route) {
+                            popUpTo(0) {
                                 inclusive = true
                             }
                         }

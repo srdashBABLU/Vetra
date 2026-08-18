@@ -34,6 +34,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.data.manager.Platform
 import com.truelokal.vetra.data.manager.getPlatform
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
@@ -49,7 +51,10 @@ import vetra.shared.generated.resources.google_50
 @Preview(showBackground = true)
 fun SignInScreen(
     innerPaddingValues: PaddingValues = PaddingValues(0.dp),
-    navController: NavController = rememberNavController()
+    navController: NavController = rememberNavController(),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
     Column(
         modifier = Modifier.fillMaxSize().padding(innerPaddingValues).padding(16.dp),
@@ -157,7 +162,31 @@ fun SignInScreen(
                 )
             }
             Button(
-                onClick = {},
+                onClick = {
+                    // Set the Logged in as true temporarily !
+                    appSettings.setLoggedIn(true)
+                    if(appSettings.isSetupCompleted()){
+                        if(appSettings.isVerificationCompleted()){
+                            navController.navigate(navGraph.Home.route){
+                                popUpTo(0) {
+                                    inclusive = true
+                                }
+                            }
+                        } else {
+                            navController.navigate(navGraph.VerificationIntroScreen.route){
+                                popUpTo(0) {
+                                    inclusive = true
+                                }
+                            }
+                        }
+                    } else {
+                        navController.navigate(navGraph.SetUpIntroScreen.route){
+                            popUpTo(0) {
+                                inclusive = true
+                            }
+                        }
+                    }
+                },
                 modifier = Modifier.fillMaxWidth().height(50.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground)
             ) {
