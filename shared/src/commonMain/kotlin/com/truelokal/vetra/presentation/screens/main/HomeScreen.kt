@@ -45,10 +45,22 @@ fun HomeScreen(
             HomeScreenSinglePost(postImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlw4Xp44bTv0ALCgfK7nlVz84CNYcnh2OCcE3f9nkeBaGkQw-YsBuV2AU3&s=10")
         }
         item {
-            HomeScreenSinglePost()
+            HomeScreenSinglePost(postImage = "https://static.vecteezy.com/system/resources/thumbnails/057/068/323/small/single-fresh-red-strawberry-on-table-green-background-food-fruit-sweet-macro-juicy-plant-image-photo.jpg")
         }
         item {
-            HomeScreenSinglePost()
+            HomeScreenSinglePost(postImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcREFOzuyp4kJ7SklesiXwj824gMzTAFylVnE-CizOO4wnFf8O02dcpmqxht&s=10")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://cdn.pixabay.com/photo/2024/05/26/10/15/bird-8788491_1280.jpg")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://media.istockphoto.com/id/1484902508/photo/drop-in-time-fairy-lake-tree-port-renfrew-vancouver-island-bc-canada.jpg?s=612x612&w=0&k=20&c=hozFKoydEW69RWN-me3mcXPN2q09R8JYRMLGZTVTxKU=")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://media.gettyimages.com/id/157373207/photo/balanced-stones-on-a-pebble-beach-during-sunset.jpg?s=612x612&w=gi&k=20&c=o2EIbVkoOYim9J_rHm0YUic16Sl42MuKgS9GOOH6_xU=")
+        }
+        item {
+            HomeScreenSinglePost(postImage = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQlw4Xp44bTv0ALCgfK7nlVz84CNYcnh2OCcE3f9nkeBaGkQw-YsBuV2AU3&s=10")
         }
     }
 }
