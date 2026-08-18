@@ -27,7 +27,11 @@ import com.truelokal.vetra.presentation.screens.SplashScreen
 import com.truelokal.vetra.presentation.screens.VerifyYourScreen
 import com.truelokal.vetra.presentation.screens.WhoIsSettingThisUpScreen
 import com.truelokal.vetra.presentation.screens.legal.PreferencesScreen
+import com.truelokal.vetra.presentation.screens.main.AccountScreen
+import com.truelokal.vetra.presentation.screens.main.CommunityScreen
 import com.truelokal.vetra.presentation.screens.main.HomeScreen
+import com.truelokal.vetra.presentation.screens.main.MatrimonyScreen
+import com.truelokal.vetra.presentation.screens.main.MessageScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -172,11 +176,25 @@ fun VetraNavigation(
         }
 
         // Main Screens
-
-        //Home Screen
+        // Home Screen
         composable (navGraph.Home.route){
             HomeScreen(innerPaddingValues, navController)
         }
+        // Community Screen
+        composable(navGraph.Community.route) {
+            CommunityScreen(innerPaddingValues, navController)
+        }
+        // Matrimony screen
+        composable(navGraph.Matrimony.route) {
+            MatrimonyScreen(innerPaddingValues, navController)
+        }
+        // Messages screen
+        composable(navGraph.Messages.route) {
+            MessageScreen(innerPaddingValues, navController)
+        }
+        // Account screen
+        composable(navGraph.Account.route) {
+            AccountScreen(innerPaddingValues, navController)
+        }
     }
 }
-
