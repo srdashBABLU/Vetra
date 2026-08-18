@@ -7,11 +7,15 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.presentation.components.ComponentTestingScreen
 import com.truelokal.vetra.presentation.screens.ForgotPasswordScreen
 import com.truelokal.vetra.presentation.screens.OnboardingScreen
@@ -23,6 +27,7 @@ import com.truelokal.vetra.presentation.screens.SplashScreen
 import com.truelokal.vetra.presentation.screens.VerifyYourScreen
 import com.truelokal.vetra.presentation.screens.WhoIsSettingThisUpScreen
 import com.truelokal.vetra.presentation.screens.legal.PreferencesScreen
+import com.truelokal.vetra.presentation.screens.main.HomeScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -32,9 +37,12 @@ import com.truelokal.vetra.presentation.screens.verification.VerificationSubmitt
 @Composable
 @Preview(showBackground = true)
 fun VetraNavigation(
-    innerPaddingValues: PaddingValues = PaddingValues(0.dp)
+    innerPaddingValues: PaddingValues = PaddingValues(0.dp),
+    navController: NavHostController = rememberNavController(),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
-    val navController = rememberNavController()
     NavHost(
         navController = navController,
         startDestination = navGraph.Splash.route,
@@ -96,24 +104,10 @@ fun VetraNavigation(
         }
     ) {
         composable(navGraph.Splash.route) {
-            SplashScreen(navController, innerPaddingValues)
+            SplashScreen(navController, innerPaddingValues, appSettings)
         }
         composable(navGraph.Onboarding.route) {
-//            Column(
-//                modifier = Modifier
-//                    .fillMaxSize()
-//                    .padding(innerPaddingValues),
-//                horizontalAlignment = Alignment.CenterHorizontally,
-//                verticalArrangement = Arrangement.Center
-//            ) {
-//                Text(
-//                    text = "Welcome to the home screen !"
-//                )
-//            }
-
-            OnboardingScreen(innerPaddingValues, navController)
-
-//
+            OnboardingScreen(innerPaddingValues, navController, appSettings)
         }
 
         composable(navGraph.ComponentTesting.route) {
@@ -132,7 +126,7 @@ fun VetraNavigation(
         }
 
         composable(navGraph.SetUpScreen.route) {
-            SetupScreen(innerPaddingValues, navController)
+            SetupScreen(innerPaddingValues, navController, appSettings)
         }
 
         composable(navGraph.WhomToSetupQuestion.route) {
@@ -149,7 +143,7 @@ fun VetraNavigation(
         }
 
         composable(navGraph.VerificationSubmittedScreen.route) {
-            VerificationSubmittedScreen(innerPaddingValues, navController)
+            VerificationSubmittedScreen(innerPaddingValues, navController, appSettings)
         }
 
         // Legal
@@ -158,7 +152,7 @@ fun VetraNavigation(
         }
 
         composable(navGraph.Login.route) {
-            SignInScreen(innerPaddingValues, navController)
+            SignInScreen(innerPaddingValues, navController, appSettings)
         }
 
         composable(navGraph.ForgotPassword.route) {
@@ -175,6 +169,13 @@ fun VetraNavigation(
 
         composable(navGraph.SetNewPasswordSuccess.route) {
             PasswordResetSuccess(innerPaddingValues, navController)
+        }
+
+        // Main Screens
+
+        //Home Screen
+        composable (navGraph.Home.route){
+            HomeScreen(innerPaddingValues, navController)
         }
     }
 }
