@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -13,6 +14,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.truelokal.vetra.presentation.screens.main.components.HomeScreenTopAppBar
+import com.truelokal.vetra.presentation.screens.main.components.MessageScreenSearchBar
+import com.truelokal.vetra.presentation.screens.main.components.message_items.MessageList
 
 @Composable
 @Preview(showBackground = true)
@@ -28,8 +32,9 @@ fun MessageScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(
-            text = "Message Screen"
-        )
+        HomeScreenTopAppBar(navController)
+        MessageScreenSearchBar(navController)
+        MessageList()
+
     }
 }
