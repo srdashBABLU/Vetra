@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
+import com.russhwolf.settings.Settings
+import com.truelokal.vetra.data.app.AppSettings
 import com.truelokal.vetra.data.manager.HapticManager
 import com.truelokal.vetra.data.manager.manrope_fontFamily
 import com.truelokal.vetra.data.manager.rememberPlatformContext
@@ -49,7 +51,10 @@ import kotlin.time.Duration.Companion.milliseconds
 @Preview(showBackground = true)
 fun SplashScreen(
     navController: NavController = rememberNavController(),
-    innerPaddingValues: PaddingValues = PaddingValues(0.dp)
+    innerPaddingValues: PaddingValues = PaddingValues(0.dp),
+    appSettings : AppSettings = AppSettings(remember {
+        Settings()
+    })
 ) {
 
     val context = rememberPlatformContext()
@@ -117,11 +122,44 @@ fun SplashScreen(
 
         delay(450.milliseconds)
 
-        navController.navigate(navGraph.Onboarding.route) {
-            popUpTo(navGraph.Splash.route) {
-                inclusive = true
+        if(appSettings.isOnboardingCompleted()){
+            if(appSettings.isLoggedIn()){
+                if(appSettings.isSetupCompleted()){
+                    if(appSettings.isVerificationCompleted()){
+                        navController.navigate(navGraph.Home.route) {
+                            popUpTo(0) {
+                                inclusive = true
+                            }
+                        }
+                    } else {
+                        navController.navigate(navGraph.VerificationIntroScreen.route) {
+                            popUpTo(0) {
+                                inclusive = true
+                            }
+                        }
+                    }
+                } else {
+                    navController.navigate(navGraph.SetUpIntroScreen.route) {
+                        popUpTo(0) {
+                            inclusive = true
+                        }
+                    }
+                }
+            } else {
+                navController.navigate(navGraph.Login.route) {
+                    popUpTo(0) {
+                        inclusive = true
+                    }
+                }
+            }
+        } else {
+            navController.navigate(navGraph.Onboarding.route) {
+                popUpTo(navGraph.Splash.route) {
+                    inclusive = true
+                }
             }
         }
+
     }
 
     Column(
