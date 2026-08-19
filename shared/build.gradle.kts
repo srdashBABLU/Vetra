@@ -58,6 +58,10 @@ kotlin {
             implementation("media.kamel:kamel-image-default:1.0.9")
             implementation("media.kamel:kamel-image:1.0.9")
 
+            // Coil Image Loading!
+            implementation("io.coil-kt.coil3:coil-compose:3.3.0")
+//            implementation("io.coil-kt.coil3:coil-network:3.3.0")
+
             // Kotlin Coroutines !
             implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
 
