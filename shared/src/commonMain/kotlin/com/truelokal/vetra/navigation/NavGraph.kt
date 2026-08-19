@@ -8,6 +8,8 @@ enum class navGraph {
     Community,
     Matrimony,
     Messages,
+    ChatProfileScreen,
+    ChatScreen,
     Account,
     Login,
     Signup,

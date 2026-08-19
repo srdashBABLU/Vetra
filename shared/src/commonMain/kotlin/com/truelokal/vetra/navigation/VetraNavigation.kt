@@ -32,6 +32,9 @@ import com.truelokal.vetra.presentation.screens.main.CommunityScreen
 import com.truelokal.vetra.presentation.screens.main.HomeScreen
 import com.truelokal.vetra.presentation.screens.main.MatrimonyScreen
 import com.truelokal.vetra.presentation.screens.main.MessageScreen
+import com.truelokal.vetra.presentation.screens.main.components.message_items.ChatProfileScreen
+import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.ChatScreen
+import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.experimental.ChatScreen2
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -191,6 +194,12 @@ fun VetraNavigation(
         // Messages screen
         composable(navGraph.Messages.route) {
             MessageScreen(innerPaddingValues, navController)
+        }
+        composable(navGraph.ChatProfileScreen.route) {
+            ChatProfileScreen(innerPaddingValues = innerPaddingValues, navController)
+        }
+        composable(navGraph.ChatScreen.route) {
+            ChatScreen(innerPaddingValues, navController)
         }
         // Account screen
         composable(navGraph.Account.route) {

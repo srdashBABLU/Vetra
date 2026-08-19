@@ -68,7 +68,7 @@ fun UnfollowDialogue(
 @Composable
 fun UnfollowDialoguePreview() {
     MaterialTheme {
-        var state by remember { mutableStateOf(false) }
+        var state by remember { mutableStateOf(true) }
         Button(
             onClick = {
                 state = true

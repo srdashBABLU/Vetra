@@ -34,7 +34,7 @@ fun MessageScreen(
     ) {
         HomeScreenTopAppBar(navController)
         MessageScreenSearchBar(navController)
-        MessageList()
+        MessageList(navController)
 
     }
 }

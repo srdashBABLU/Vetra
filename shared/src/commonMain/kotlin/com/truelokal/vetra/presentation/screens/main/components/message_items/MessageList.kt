@@ -21,28 +21,14 @@ fun MessageList(
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        verticalArrangement = Arrangement.Top
     ) {
-        item {
-            MessageListItem()
+        items(50){
+            MessageListItem(navController)
         }
         item {
-            HorizontalDivider()
+            MessageListItem(isLast = true)
         }
-        item {
-            MessageListItem()
-        }
-        item {
-            HorizontalDivider()
-        }
-        item {
-            MessageListItem()
-        }
-        item {
-            HorizontalDivider()
-        }
-        item {
-            MessageListItem()
-        }
+
     }
 }
