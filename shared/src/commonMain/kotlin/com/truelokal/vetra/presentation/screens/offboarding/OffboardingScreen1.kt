@@ -35,7 +35,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
-import com.truelokal.vetra.navigation.VetraNavigation
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 

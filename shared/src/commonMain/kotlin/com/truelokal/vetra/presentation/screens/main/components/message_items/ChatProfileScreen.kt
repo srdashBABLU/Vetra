@@ -22,9 +22,6 @@ import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.NotificationsOff
-import androidx.compose.material.icons.rounded.LocationOn
-import androidx.compose.material.icons.rounded.NotificationsOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -47,7 +44,6 @@ import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.presentation.components.badge.VerifiedBadge
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
 import com.truelokal.vetra.presentation.theme.VetraMainColors
-import io.ktor.sse.SPACE
 import org.jetbrains.compose.resources.painterResource
 import vetra.shared.generated.resources.Res
 import vetra.shared.generated.resources.comment

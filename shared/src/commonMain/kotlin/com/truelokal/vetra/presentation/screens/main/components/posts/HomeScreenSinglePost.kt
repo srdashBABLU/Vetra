@@ -16,19 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.InsertComment
-import androidx.compose.material.icons.automirrored.outlined.Send
-import androidx.compose.material.icons.automirrored.outlined.SendToMobile
-import androidx.compose.material.icons.automirrored.rounded.Comment
-import androidx.compose.material.icons.automirrored.rounded.Message
-import androidx.compose.material.icons.automirrored.rounded.Send
 import androidx.compose.material.icons.outlined.BrokenImage
-import androidx.compose.material.icons.rounded.AirplaneTicket
-import androidx.compose.material.icons.rounded.Comment
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Send
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -40,7 +30,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
@@ -59,9 +48,6 @@ import com.truelokal.vetra.presentation.components.buttons.FollowStatus
 import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircle
 import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircleType
 import com.truelokal.vetra.presentation.theme.VetraMainColors
-import io.kamel.image.KamelImage
-import io.kamel.image.asyncPainterResource
-import io.ktor.sse.SPACE
 import org.jetbrains.compose.resources.painterResource
 import vetra.shared.generated.resources.Res
 import vetra.shared.generated.resources.comment

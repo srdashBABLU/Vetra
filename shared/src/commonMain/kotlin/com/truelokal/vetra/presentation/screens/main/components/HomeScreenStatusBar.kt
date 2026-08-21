@@ -1,6 +1,5 @@
 package com.truelokal.vetra.presentation.screens.main.components
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -12,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -39,7 +37,6 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.manager.HapticManager
 import com.truelokal.vetra.data.manager.dashedCircleBorder
-import com.truelokal.vetra.data.manager.getPlatform
 import com.truelokal.vetra.data.manager.rememberPlatformContext
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
 import com.truelokal.vetra.presentation.theme.VetraMainColors
