@@ -28,7 +28,11 @@ enum class navGraph {
     PrivacyPolicy,
     PreferencesScreen,
     OtpScreen,
+    ImageViewerScreen,
 }
 
 val navGraph.route: String
     get() = name.lowercase()
+
+val navGraph.imageViewerRoute: String
+    get() = "${navGraph.ImageViewerScreen.route}/{imageUrl}"

@@ -7,7 +7,7 @@ data class ChatMessage(
     val type: MessageType
 )
 
-val sampleConversation = listOf(
+val sampleConversation = mutableListOf(
     ChatMessage(
         id = 1,
         message = "Hey! How are you?",

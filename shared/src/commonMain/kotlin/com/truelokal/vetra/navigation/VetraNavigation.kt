@@ -34,7 +34,7 @@ import com.truelokal.vetra.presentation.screens.main.MatrimonyScreen
 import com.truelokal.vetra.presentation.screens.main.MessageScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.ChatProfileScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.ChatScreen
-import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.experimental.ChatScreen2
+import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.ImageViewerScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -204,6 +204,23 @@ fun VetraNavigation(
         // Account screen
         composable(navGraph.Account.route) {
             AccountScreen(innerPaddingValues, navController)
+        }
+
+        // Image Viewer Screen
+        composable(navGraph.ImageViewerScreen.route) {
+
+            val imageUrl = navController
+                .previousBackStackEntry
+                ?.savedStateHandle
+                ?.get<String>("imageUrl")
+
+            ImageViewerScreen(
+                innerPaddingValues = innerPaddingValues,
+                imageUrl = imageUrl ?: "",
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }

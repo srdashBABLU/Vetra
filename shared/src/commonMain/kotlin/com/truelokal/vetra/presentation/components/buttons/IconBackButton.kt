@@ -21,16 +21,17 @@ fun IconBackButton(
     enabled: Boolean = true,
     onClick: () -> Unit = {},
     shape: Shape = CircleShape,
+    invert: Boolean = false,
     borderStroke: BorderStroke = BorderStroke(
         0.7.dp,
-        MaterialTheme.colorScheme.onBackground.copy(0.6f)
+        if(!invert) MaterialTheme.colorScheme.onBackground.copy(0.6f) else MaterialTheme.colorScheme.background.copy(0.6f)
     )
 ) {
     Button(
         modifier = Modifier,
         enabled = enabled,
         onClick = onClick,
-        colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
+        colors = ButtonDefaults.buttonColors(if(!invert) MaterialTheme.colorScheme.background else MaterialTheme.colorScheme.onBackground),
         shape = shape,
         border = borderStroke
     ) {
@@ -38,7 +39,7 @@ fun IconBackButton(
             imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
             contentDescription = null,
             modifier = Modifier.scale(0.9f),
-            tint = MaterialTheme.colorScheme.onBackground
+            tint = if(!invert) MaterialTheme.colorScheme.onBackground else MaterialTheme.colorScheme.background
         )
     }
 }
