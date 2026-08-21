@@ -72,7 +72,6 @@ fun OffboardingScreen1(
                 fontSize = 24.sp,
                 softWrap = true,
                 textAlign = TextAlign.Start,
-//                modifier = Modifier.padding(start = 4.dp, end = 4.dp),
                 fontFamily = urbanist_fontFamily(),
                 fontWeight = FontWeight.SemiBold
             )
