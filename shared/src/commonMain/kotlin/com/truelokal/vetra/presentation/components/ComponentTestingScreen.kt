@@ -32,7 +32,6 @@ import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircle
 import com.truelokal.vetra.presentation.components.cards.avatar.AvatarCircleType
 import com.truelokal.vetra.presentation.components.chips.ReputationChip
 import com.truelokal.vetra.presentation.components.dialogues.unfollow.UnfollowDialoguePreview
-import com.truelokal.vetra.presentation.components.messages.ChatPreview
 import com.truelokal.vetra.presentation.components.pills.StatusPill
 import com.truelokal.vetra.presentation.components.pills.UserStatus
 import kotlinx.coroutines.delay
@@ -216,10 +215,6 @@ fun ComponentTestingScreen(
 
         item {
             PassButton()
-        }
-
-        item {
-            ChatPreview()
         }
     }
 }
