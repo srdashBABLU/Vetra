@@ -34,6 +34,10 @@ import com.truelokal.vetra.presentation.screens.main.MatrimonyScreen
 import com.truelokal.vetra.presentation.screens.main.MessageScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.ChatProfileScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.ChatScreen
+import com.truelokal.vetra.presentation.screens.offboarding.ConfirmAccountDeletion
+import com.truelokal.vetra.presentation.screens.offboarding.OffboardingScreen1
+import com.truelokal.vetra.presentation.screens.offboarding.OffboardingScreen2
+import com.truelokal.vetra.presentation.screens.offboarding.OffboardingScreen3
 import com.truelokal.vetra.presentation.screens.setup.SetupIntroScreen
 import com.truelokal.vetra.presentation.screens.setup.SetupScreen
 import com.truelokal.vetra.presentation.screens.verification.VerificationIntroScreen
@@ -51,7 +55,7 @@ fun VetraNavigation(
 ) {
     NavHost(
         navController = navController,
-        startDestination = navGraph.Splash.route,
+        startDestination = navGraph.OffBoarding1.route,
         enterTransition = {
             slideIntoContainer(
                 towards = AnimatedContentTransitionScope.SlideDirection.Left,
@@ -203,6 +207,21 @@ fun VetraNavigation(
         // Account screen
         composable(navGraph.Account.route) {
             AccountScreen(innerPaddingValues, navController)
+        }
+
+
+        // Offboarding screens
+        composable (navGraph.OffBoarding1.route){
+            OffboardingScreen1(innerPaddingValues, navController)
+        }
+        composable (navGraph.OffBoarding2.route){
+            OffboardingScreen2(innerPaddingValues, navController)
+        }
+        composable (navGraph.OffBoarding3.route){
+            OffboardingScreen3(innerPaddingValues, navController)
+        }
+        composable(navGraph.ConfirmAccountDeletionScreen.route) {
+            ConfirmAccountDeletion(innerPaddingValues, navController)
         }
     }
 }

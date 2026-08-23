@@ -29,6 +29,12 @@ enum class navGraph {
     PreferencesScreen,
     OtpScreen,
     ImageViewerScreen,
+
+    OffBoarding1,
+    OffBoarding2,
+    OffBoarding3,
+    ConfirmAccountDeletionScreen,
+
 }
 
 val navGraph.route: String

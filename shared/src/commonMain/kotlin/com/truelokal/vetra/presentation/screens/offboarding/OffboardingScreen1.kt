@@ -35,6 +35,8 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.truelokal.vetra.data.manager.urbanist_fontFamily
+import com.truelokal.vetra.navigation.navGraph
+import com.truelokal.vetra.navigation.route
 import com.truelokal.vetra.presentation.components.buttons.IconBackButton
 import com.truelokal.vetra.presentation.theme.VetraMainColors
 
@@ -216,7 +218,13 @@ fun OffboardingScreen1(
                         customMessage = it
                     },
                     modifier = Modifier.fillMaxWidth(),
-                    shape = RoundedCornerShape(6.dp)
+                    shape = RoundedCornerShape(6.dp),
+                    placeholder = {
+                        Text(
+                            text = "Please let us know why you are leaving."
+                        )
+                    },
+                    maxLines = 3
                 )
             }
         }
@@ -244,7 +252,10 @@ fun OffboardingScreen1(
             }
             Spacer(Modifier.width(6.dp))
             Button(
-                onClick = {},
+                enabled = (selected == 5 && customMessage.isNotEmpty()) || (selected in 1..<5),
+                onClick = {
+                    navController.navigate(navGraph.OffBoarding2.route)
+                },
                 shape = RoundedCornerShape(8.dp),
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground),
                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.background),
