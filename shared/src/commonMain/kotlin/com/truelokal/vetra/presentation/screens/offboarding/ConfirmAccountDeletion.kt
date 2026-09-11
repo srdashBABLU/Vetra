@@ -179,7 +179,11 @@ fun ConfirmAccountDeletion(
         ) {
             Button(
                 onClick = {
-
+                    navController.navigate(navGraph.AccountDeletedScreen.route){
+                        popUpTo (navGraph.ConfirmAccountDeletionScreen.route){
+                            inclusive = true
+                        }
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(VetraMainColors.red700),
                 shape = RoundedCornerShape(12.dp),
@@ -199,7 +203,11 @@ fun ConfirmAccountDeletion(
             }
             Button(
                 onClick = {
-                    navController.navigate(navGraph.OffBoarding3.route)
+                    navController.navigate(navGraph.Home.route){
+                        popUpTo (navGraph.ConfirmAccountDeletionScreen.route){
+                            inclusive = true
+                        }
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.background),
                 shape = RoundedCornerShape(12.dp),

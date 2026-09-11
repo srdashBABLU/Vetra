@@ -5,10 +5,14 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ForkRight
@@ -90,17 +94,18 @@ fun AccountDeactivatedScreen(
             fontFamily = urbanist_fontFamily(),
             fontWeight = FontWeight.Normal
         )
-
+        Spacer(Modifier.height(12.dp))
         Button(
             onClick = {
                 navController.navigate(navGraph.Login.route){
-                    popUpTo("*") {
+                    popUpTo(navGraph.AccountDeactivatedScreen.route) {
                         inclusive = true
                     }
                 }
             },
             colors = ButtonDefaults.buttonColors(VetraMainColors.red700),
-            modifier = Modifier.padding(6.dp)
+            modifier = Modifier.fillMaxWidth().padding(6.dp),
+            shape = RoundedCornerShape(12.dp)
         ){
             Text(
                 text = "Done",
@@ -109,7 +114,7 @@ fun AccountDeactivatedScreen(
                 fontSize = 16.sp,
                 softWrap = true,
                 maxLines = 1,
-                modifier = Modifier.padding(start = 12.dp, end = 12.dp)
+                modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 4.dp)
             )
         }
     }

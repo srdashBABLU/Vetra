@@ -206,7 +206,11 @@ fun OffboardingScreen2(
         ) {
             Button(
                 onClick = {
-
+                    navController.navigate(navGraph.AccountDeactivatedScreen.route){
+                        popUpTo(navGraph.OffBoarding2.route) {
+                            inclusive = true
+                        }
+                    }
                 },
                 colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.onBackground),
                 shape = RoundedCornerShape(12.dp),

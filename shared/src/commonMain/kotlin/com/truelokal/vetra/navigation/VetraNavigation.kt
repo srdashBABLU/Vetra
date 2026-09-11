@@ -34,6 +34,8 @@ import com.truelokal.vetra.presentation.screens.main.MatrimonyScreen
 import com.truelokal.vetra.presentation.screens.main.MessageScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.ChatProfileScreen
 import com.truelokal.vetra.presentation.screens.main.components.message_items.chat.ChatScreen
+import com.truelokal.vetra.presentation.screens.offboarding.AccountDeactivatedScreen
+import com.truelokal.vetra.presentation.screens.offboarding.AccountDeletedScreen
 import com.truelokal.vetra.presentation.screens.offboarding.ConfirmAccountDeletion
 import com.truelokal.vetra.presentation.screens.offboarding.OffboardingScreen1
 import com.truelokal.vetra.presentation.screens.offboarding.OffboardingScreen2
@@ -222,6 +224,12 @@ fun VetraNavigation(
         }
         composable(navGraph.ConfirmAccountDeletionScreen.route) {
             ConfirmAccountDeletion(innerPaddingValues, navController)
+        }
+        composable(navGraph.AccountDeactivatedScreen.route) {
+            AccountDeactivatedScreen(innerPaddingValues, navController)
+        }
+        composable (navGraph.AccountDeletedScreen.route){
+            AccountDeletedScreen(innerPaddingValues, navController)
         }
     }
 }

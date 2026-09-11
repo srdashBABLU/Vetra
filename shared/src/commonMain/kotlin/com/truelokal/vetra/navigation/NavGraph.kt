@@ -34,6 +34,8 @@ enum class navGraph {
     OffBoarding2,
     OffBoarding3,
     ConfirmAccountDeletionScreen,
+    AccountDeactivatedScreen,
+    AccountDeletedScreen,
 
 }
 
